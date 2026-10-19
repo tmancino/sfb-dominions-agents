@@ -1,0 +1,5 @@
+schema: 1
+# Initial army support density; tune against target-specific battle outcomes.
+soldiers_per_mage: 60
+late_soldiers_per_mage: 40
+late_research_level: 5

@@ -1,0 +1,67 @@
+episodes: 120
+eval_episodes: 30
+seed: 45
+epsilon: 0.3
+arms:
+- mix:
+  - - 67
+    - 40
+  squads:
+  - type_id: 67
+    count: 40
+    order: attack
+- mix:
+  - - 67
+    - 40
+  squads:
+  - type_id: 67
+    count: 35
+    order: attack
+  - type_id: 67
+    count: 5
+    order: guard commander
+    target: none
+    'y': 3
+- mix:
+  - - 67
+    - 40
+  squads:
+  - type_id: 67
+    count: 20
+    order: attack
+    x: -5
+  - type_id: 67
+    count: 20
+    order: attack
+    x: 5
+- mix:
+  - - 67
+    - 40
+  squads:
+  - type_id: 67
+    count: 40
+    order: hold and attack
+- mix:
+  - - 67
+    - 40
+  squads:
+  - type_id: 67
+    count: 35
+    order: hold and attack
+  - type_id: 67
+    count: 5
+    order: guard commander
+    target: none
+    'y': 3
+- mix:
+  - - 67
+    - 40
+  squads:
+  - type_id: 67
+    count: 20
+    order: hold and attack
+    x: -5
+  - type_id: 67
+    count: 20
+    order: hold and attack
+    x: 5

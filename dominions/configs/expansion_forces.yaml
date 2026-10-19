@@ -1,0 +1,85 @@
+# Native Dom6 6.36. Planning hypotheses, never attack probabilities or authorization.
+#
+# Knight-box rows: the 2026-09-19 party-size screen, MLflow experiment 511 run
+# 4db979dd9ba24c92abd2be5c89c24daf -- 720 native battles, six sizes (3/4/5/6/8/10)
+# against the same five families, three frozen source games x eight stochastic
+# repeats = 24 attempts per cell. Only cells clearing the PRE-REGISTERED bar (>=22
+# wins of 24 AND mean surviving knights >= half the party) are written here.
+# `survivors` is the mean surviving KNIGHTS at the target, not the whole party.
+# Three sources with repeats are not 24 independent maps: this is a screen.
+#
+# The measured Dominions 6 minimum per family -- horse_tribe 3, wolf_shaman 3,
+# infantry_archers 4, barbarians 5, heavy_cavalry 6 -- is what the recipe names
+# now mean. Three knights LOSE to barbarians (19/24), infantry_archers (17/24) and
+# heavy_cavalry (9/24): the small party that carried the tactic before is not
+# enough here, and the failing sizes are deliberately absent rather than capped.
+#
+# `infantry_crossbows` is the untouched 2026-09-18 row (MLflow experiment 511 run
+# 099656917bd143c38aa14e291c73c0fa, three trials per family). It was not re-tested.
+nation: 60
+last_turn: 12
+# Declared objective preference, not fitted combat evidence. One target only.
+early_leader_target_weight: 2.0
+max_staging_hops: 3
+max_extrapolation: 3.0
+recipes:
+  knights3_box:
+    leader: 70
+    troops: {69: 3}
+    formation: box
+    opponents:
+      horse_tribe: {wins: 23, trials: 24, survivors: 2.91}
+      wolf_shaman: {wins: 24, trials: 24, survivors: 2.96}
+  knights4_box:
+    leader: 70
+    troops: {69: 4}
+    formation: box
+    opponents:
+      horse_tribe: {wins: 24, trials: 24, survivors: 3.88}
+      wolf_shaman: {wins: 24, trials: 24, survivors: 3.88}
+      infantry_archers: {wins: 24, trials: 24, survivors: 3.67}
+  knights5_box:
+    leader: 70
+    troops: {69: 5}
+    formation: box
+    opponents:
+      horse_tribe: {wins: 24, trials: 24, survivors: 4.79}
+      wolf_shaman: {wins: 24, trials: 24, survivors: 4.96}
+      infantry_archers: {wins: 23, trials: 24, survivors: 4.91}
+      barbarians: {wins: 24, trials: 24, survivors: 4.54}
+  knights6_box:
+    leader: 70
+    troops: {69: 6}
+    formation: box
+    opponents:
+      horse_tribe: {wins: 24, trials: 24, survivors: 5.96}
+      wolf_shaman: {wins: 24, trials: 24, survivors: 5.96}
+      infantry_archers: {wins: 24, trials: 24, survivors: 5.88}
+      barbarians: {wins: 22, trials: 24, survivors: 5.55}
+      heavy_cavalry: {wins: 23, trials: 24, survivors: 4.83}
+  knights8_box:
+    leader: 70
+    troops: {69: 8}
+    formation: box
+    opponents:
+      horse_tribe: {wins: 24, trials: 24, survivors: 7.96}
+      wolf_shaman: {wins: 24, trials: 24, survivors: 7.96}
+      infantry_archers: {wins: 24, trials: 24, survivors: 8.0}
+      barbarians: {wins: 24, trials: 24, survivors: 7.58}
+      heavy_cavalry: {wins: 23, trials: 24, survivors: 7.04}
+  infantry_crossbows:
+    leader: 114
+    troops: {67: 20, 417: 10}
+    formation: line
+    opponents:
+      barbarians: {wins: 3, trials: 3, survivors: 27.0}
+      heavy_cavalry: {wins: 3, trials: 3, survivors: 14.67}
+      horse_tribe: {wins: 3, trials: 3, survivors: 28.67}
+      infantry_archers: {wins: 3, trials: 3, survivors: 28.67}
+      wolf_shaman: {wins: 3, trials: 3, survivors: 29.67}
+opponents:
+  horse_tribe: {troops: {137: 20}, auxiliaries: [136]}
+  barbarians: {troops: {139: 30}, auxiliaries: [141]}
+  heavy_cavalry: {troops: {19: 12, 38: 10}, auxiliaries: [35, 3516]}
+  infantry_archers: {troops: {38: 30, 17: 10}, auxiliaries: [35]}
+  wolf_shaman: {troops: {124: 25, 123: 10}, auxiliaries: [1596]}

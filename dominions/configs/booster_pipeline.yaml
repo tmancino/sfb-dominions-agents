@@ -1,0 +1,7 @@
+earth_boots:
+  # An explicit local-demand hypothesis.  It credits only one future battle
+  # by default; callers may raise this after retaining repeated-battle proof.
+  productive_turns: 1
+  protected_fraction: 0.5
+  research_gold: 8.0
+  gem_gold: 20.0

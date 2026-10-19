@@ -1,0 +1,9 @@
+enabled: true
+# Acashic Record (1012, Astral 2, 10 gems) / Acashic Knowledge (1034, Astral 3, 25
+# gems) -- both native-verified against gamedata in agent/site_search_ritual.py.
+# No explicit turn cutoff: the greedy while-loop already exhausts the largest
+# backlog of unscouted owned provinces first, so the benefit is naturally
+# front-loaded without hardcoding a specific early-game turn number. This knob
+# exists so a future round can compare "on" vs "off" (or a capped per-turn
+# count, once one is added) without a code change -- not yet A/B tested live.
+max_casts_per_turn: 3

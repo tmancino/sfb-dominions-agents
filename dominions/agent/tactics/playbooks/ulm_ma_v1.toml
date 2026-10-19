@@ -1,0 +1,167 @@
+# Coordinates: x is depth (+forward, -rear); y is lateral.
+# Ulm, Middle Era -- stat-scored battlefield employment for all available troops.
+# These are field shapes, not mage spell scripts. Roles come from
+# agent/tactics/roles.toml; orders/targets/formations are the decoded codes in
+# formats/decode_2h.py (BATTLE_ORDERS / TARGETS / FORMATIONS) -- the loader refuses any
+# other string. Numbers marked `ga` are genes (see documents/strategy-graph-and-playbooks.md).
+id = "ulm_ma_v1"
+employment_genome = "../../../configs/troop_employment.yaml"
+
+# ---- vs a missile-heavy force: close fast under the shots, kill the bows -----------------
+[[play]]
+id = "close_on_archers"
+priority = 1.4                                    # ga: 0.8..2.0
+fallback = "garrison"
+when.'enemy.share.archer' = { op = "gte", value = 0.2 }    # ga: 0.12..0.4
+when.'enemy.size' = { op = "gte", value = 10 }             # ga: 5..30
+
+[[play.assign]]
+roles = ["heavy_infantry", "light_infantry", "militia"]
+squad = "line"
+employment = "line"
+formation = "line"
+order = "attack"
+target = "enemy archers"
+place = { x = 0, y = -1 }                          # ga: y -3..1
+
+[[play.assign]]
+roles = ["cavalry", "flier", "chaff"]
+squad = "flank"
+employment = "flank"
+formation = "skirmish"
+order = "attack"
+target = "rearmost enemies"
+place = { x = 0, y = 15 }  # lateral clearance; tested on a 40-human screen, not universal
+
+[[play.assign]]
+roles = ["archer"]
+squad = "shot"
+employment = "ranged"
+formation = "sparse line"
+order = "fire"
+target = "enemy archers"
+place = { x = -2, y = 0 }                         # depth setback
+
+# ---- vs cavalry: stand still, let them break on the pikes --------------------------------
+
+# Stat-scored assault candidate; typed leadership and actual squad allocation remain required.
+[[play.assign]]
+roles = ["magic_being", "summon", "undead", "demon", "giant", "sacred"]
+squad = "assault"
+employment = "assault"
+formation = "line"
+order = "attack"
+target = "closest enemy"
+place = { x = 5, y = 0 }
+
+[[play]]
+id = "receive_cavalry"
+priority = 1.5                                     # ga: 0.8..2.0
+when.'enemy.share.cavalry' = { op = "gte", value = 0.25 }  # ga: 0.15..0.45
+
+[[play.assign]]
+roles = ["heavy_infantry", "light_infantry"]
+squad = "wall"
+employment = "line"
+formation = "line"
+order = "hold and attack"
+target = "enemy cavalry"
+place = { x = 0, y = 0 }
+
+[[play.assign]]
+roles = ["archer"]
+squad = "shot"
+employment = "ranged"
+formation = "sparse line"
+order = "fire"
+target = "enemy cavalry"
+place = { x = -3, y = 0 }                         # depth setback
+
+[[play.assign]]
+roles = ["militia", "chaff"]
+squad = "screen"
+employment = "screen"
+formation = "sparse line"
+order = "hold and attack"
+target = "closest enemy"
+place = { x = -3, y = 0 }                          # ga: x -5..0
+
+# ---- vs a big force we are not sure about: keep the line tight, hold the flanks ----------
+
+# Stat-scored assault candidate; typed leadership and actual squad allocation remain required.
+[[play.assign]]
+roles = ["magic_being", "summon", "undead", "demon", "giant", "sacred"]
+squad = "assault"
+employment = "assault"
+formation = "line"
+order = "attack"
+target = "closest enemy"
+place = { x = 5, y = 0 }
+
+[[play]]
+id = "outnumbered_hold"
+priority = 1.2                                     # ga: 0.6..1.8
+when.'enemy.size' = { op = "gte", value = 60 }     # ga: 30..120
+when.'enemy.confidence' = { op = "lte", value = 0.75 }     # ga: 0.4..1.0
+
+[[play.assign]]
+roles = ["heavy_infantry", "light_infantry", "militia", "chaff"]
+squad = "block"
+employment = "line"
+formation = "box"
+order = "hold and attack"
+target = "closest enemy"
+place = { x = 0, y = 0 }
+
+[[play.assign]]
+roles = ["archer"]
+squad = "shot"
+employment = "ranged"
+formation = "sparse line"
+order = "fire and keep distance"
+target = "closest enemy"
+place = { x = -3, y = 0 }
+
+# ---- everything else, and every unknown enemy --------------------------------------------
+
+# Stat-scored assault candidate; typed leadership and actual squad allocation remain required.
+[[play.assign]]
+roles = ["magic_being", "summon", "undead", "demon", "giant", "sacred"]
+squad = "assault"
+employment = "assault"
+formation = "line"
+order = "attack"
+target = "closest enemy"
+place = { x = 5, y = 0 }
+
+[[play]]
+id = "default_advance"
+default = true
+
+[[play.assign]]
+roles = ["heavy_infantry", "light_infantry", "militia", "chaff", "cavalry", "flier"]
+squad = "main"
+employment = "line"
+formation = "line"
+order = "attack"
+target = "closest enemy"
+place = { x = 0, y = 0 }
+
+[[play.assign]]
+roles = ["archer"]
+squad = "shot"
+employment = "ranged"
+formation = "sparse line"
+order = "fire"
+target = "closest enemy"
+place = { x = -2, y = 0 }
+
+# Stat-scored assault candidate; typed leadership and actual squad allocation remain required.
+[[play.assign]]
+roles = ["magic_being", "summon", "undead", "demon", "giant", "sacred"]
+squad = "assault"
+employment = "assault"
+formation = "line"
+order = "attack"
+target = "closest enemy"
+place = { x = 5, y = 0 }

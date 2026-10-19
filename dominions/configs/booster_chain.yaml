@@ -1,0 +1,12 @@
+# Database-validated milestone spell IDs and candidate path items.
+# Spell requirements, research and payment are always reread from gamedata.
+milestones:
+  golem:
+    spell_id: 1097
+    item_ids: [295, 207, 372]
+  iron_angel:
+    spell_id: 455
+    item_ids: [295, 207, 372]
+  troll_king_court:
+    spell_id: 1033
+    item_ids: [295, 207, 372]

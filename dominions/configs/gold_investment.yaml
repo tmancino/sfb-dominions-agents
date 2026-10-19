@@ -1,0 +1,5 @@
+# User policy: deploy early capital; later reserves are ceilings, not savings goals.
+early_through_turn: 20
+early_reserve: 0
+later_reserve: 800
+maximum_reserve: 1000

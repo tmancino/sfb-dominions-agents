@@ -1,0 +1,4 @@
+schema: 1
+# Initial user-requested proxy, to be calibrated against observed campaign returns.
+gold_per_gem: 20.0
+research_level_premium: 0.1

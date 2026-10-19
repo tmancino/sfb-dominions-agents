@@ -1,0 +1,29 @@
+# Astral Projection (spell 643, Evocation 1, Astral 1, 2 pearls) -- one province
+# scried for one month.  Manual p.223; the silvery cord can be detected and
+# severed by unfriendly Astral mages, so a redundant look is not free.
+#
+# Live V12 coordinate `dominions_ulm_ma.199` before this gate: province 78
+# re-scried every turn from 120 to 126, five mages scrying five provinces on
+# turn 129, and province 63 scried on 132, 133 and 134.  User directive
+# 2026-09-18: cast "only when 1) its important key, and 2) we don't have a
+# scout within range, and 3) we haven't looked at it in a few turns".
+enabled: true
+
+# 1) IMPORTANT.  One look resolves `info_share` of the target's own
+#    `belief_province_value` (the border-information share a scout is already
+#    paid to walk for, beliefs/gaps.SHARE_ENEMY_BORDER = 0.08), priced against
+#    the pearls at `gem_gold` (40 gold/gem, as forge_choice and hammer_pipeline
+#    already price a gem).  Cut: 0.08 x value >= 2 x 40, i.e. 1,000 gold of
+#    province value.  On turn 132 of the live game that keeps provinces 59
+#    (2,226) and 65 (1,957) and refuses 63 (975) and 74 (874).
+info_share: 0.08
+gem_gold: 40.0
+
+# 3) NOT EVERY TURN.  A cast lasts one month, so a same-turn repeat is pure
+#    waste; the user asked for "a few turns" between looks.
+rescry_interval_turns: 4
+
+# A ceiling on the whole turn, matching configs/site_search_rituals.yaml.  Five
+# mages on five provinces in one turn (live turn 129) is ten pearls and five
+# mage-turns spent on reconnaissance alone.
+max_casts_per_turn: 2

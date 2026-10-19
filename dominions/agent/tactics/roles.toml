@@ -1,0 +1,76 @@
+# Unit type -> tactical ROLE. Ordered: the FIRST matching entry wins, the last is the
+# catch-all. Conditions read `BaseU` columns plus the derived fields documented in
+# roles.py (`ranged`, `ammo`, `is_summon`, `is_commander`, `gold`).
+#
+# This file is DATA on purpose: adding a category (neutrals, sacred elites, flying
+# summons) or moving a threshold is an edit here, and its hash is part of a playbook's
+# identity -- a changed taxonomy is a new coordinate, never a silent redefinition.
+# Thresholds carrying a `ga` comment are the ones a genetic algorithm may move.
+
+[[role]]
+name = "mage"
+when = [{ field = "is_commander", op = "gt", value = 0 }, { field = "magicleader", op = "gt", value = 0 }]
+
+[[role]]
+name = "priest"
+when = [{ field = "is_commander", op = "gt", value = 0 }, { field = "H", op = "gt", value = 0 }]
+
+[[role]]
+name = "scout"
+when = [{ field = "is_commander", op = "gt", value = 0 }, { field = "stealthy", op = "gt", value = 0 }]
+
+[[role]]
+name = "commander"
+when = [{ field = "is_commander", op = "gt", value = 0 }]
+
+[[role]]
+name = "cavalry"
+when = [{ field = "mountmnr", op = "gt", value = 0 }]              # the mount's own type id; `mounted` is empty for all but one unit
+
+[[role]]
+name = "giant"
+when = [{ field = "size", op = "gte", value = 6 }]                 # ga: 5..8
+
+[[role]]
+name = "undead"
+when = [{ field = "undead", op = "gt", value = 0 }]
+
+[[role]]
+name = "demon"
+when = [{ field = "demon", op = "gt", value = 0 }]
+
+[[role]]
+name = "magic_being"
+when = [{ field = "magicbeing", op = "gt", value = 0 }]
+
+[[role]]
+name = "summon"
+when = [{ field = "is_summon", op = "gt", value = 0 }]
+
+[[role]]
+name = "archer"
+when = [{ field = "ranged", op = "gt", value = 0 }]
+
+[[role]]
+name = "flier"
+when = [{ field = "flying", op = "gt", value = 0 }]
+
+[[role]]
+name = "sacred"
+when = [{ field = "holy", op = "gt", value = 0 }]
+
+[[role]]
+name = "chaff"
+when = [{ field = "animal", op = "gt", value = 0 }]
+
+[[role]]
+name = "heavy_infantry"
+when = [{ field = "armor_cost", op = "gte", value = 20 }]          # ga: 10..35
+
+[[role]]
+name = "light_infantry"
+when = [{ field = "armor_cost", op = "gte", value = 4 }]           # ga: 1..12
+
+[[role]]
+name = "militia"
+when = []

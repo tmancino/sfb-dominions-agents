@@ -1,0 +1,38 @@
+schema: 1
+# Comparative summon selection policy.
+#
+# These weights are declared hypotheses, not measured combat returns.  They are
+# applied to the SAME currency as the cast itself (gem cost x current marginal
+# gem price), so every candidate in the merged catalogue is compared against
+# every other one instead of being ranked by a fixed per-spell constant.
+#
+# Phase bands are NOT defined here: they come from
+# dominions.agent.tactics.naming.phase_of, the campaign's single phase concept.
+
+# Role weight by campaign phase.  Early campaigns want cheap reinforcement that
+# reaches a frontier army quickly; late campaigns want the expensive chassis
+# that a mature gem income can actually sustain.
+phase_role_weight:
+  early: {reinforcement: 1.6, supercombatant: 0.4}
+  mid: {reinforcement: 1.0, supercombatant: 1.2}
+  late: {reinforcement: 0.6, supercombatant: 1.5}
+
+# Largest share of the CURRENT path stock a single cast may consume.  This is
+# the conserving instrument: it stops one expensive chassis from emptying a path
+# early, and it opens up entirely once the stockpile is deep.
+max_stock_fraction:
+  early: 0.34
+  mid: 0.50
+  late: 1.00
+
+need:
+  # Field army size at which a province's reinforcement demand is satisfied.
+  reference_soldiers: 20
+  # Observed target defence at which supercombatant demand is fully scaled.
+  reference_defense: 20
+  # Ceiling on the combined need scale.
+  max_scale: 2.0
+
+# Applied when the current throne objective reports a decisive capture or an
+# imminent rival, mirroring the previous per-spell decisive multiplier.
+decisive_multiplier: 2.0

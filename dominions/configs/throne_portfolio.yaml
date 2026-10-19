@@ -1,0 +1,25 @@
+schema: 1
+point_value: 3.0
+winning_capture_bonus: 12.0
+imminent_denial_bonus: 10.0
+held_point_protection: 8.0
+turn_discount: 0.15
+loss_gold_scale: 1000.0
+income_scale: 1000.0
+unknown_claim_delay: 6
+unknown_travel_delay: 8
+fort_delay: 2
+# MEASURED, not guessed. `preparation_weight: 0.55` was a stated guess for "how ready are we
+# for a throne nothing has priced". Read off batches v12-round35..40 (nation 60, coordinate
+# dominions_ulm_ma.199): for every (throne, turn) with no priced attack option, the rate that
+# the throne became ours within 10 turns was 0.0228 for a FREE throne (50/2192, 95% CI
+# [0.0173, 0.0299]) and 0.0055 for an ENEMY-HELD one (27/4882, CI [0.0038, 0.0080]). The two
+# classes differ by 4.1x with non-overlapping intervals, so one flat number was never right --
+# and 0.55 was 24x and 100x too high, which is what let an UNREACHABLE enemy throne outscore a
+# free throne we had real 0.71-0.75 odds on. `preparation_weight` is kept as the fallback for
+# rows that do not know the holder. Derivation: agent/throne_sequence.py.
+preparation_weight: 0.0228
+preparation_weight_free: 0.0228
+preparation_weight_held: 0.0055
+border_loss_prior: 0.25
+sieged_loss_prior: 0.65

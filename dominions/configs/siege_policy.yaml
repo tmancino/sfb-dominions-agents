@@ -1,0 +1,12 @@
+# Experimental bootstrap scenarios, not learned fort-assault calibration.
+# Generated defenders are separate from standing troops and province defence.
+unknown_standing: {28: 25}
+unknown_commanders: {35: 2}
+unknown_fort_defenders: {28: 40, 17: 20}
+unknown_fort_commanders: {35: 2}
+stress_multiplier: 1.5
+minimum_assault_score: 0.80
+desired_siege_turns: 3
+# Explicit hypothesis until native wall-work conversion is measured.
+manual_work_per_displayed_wall: 100
+unknown_remaining_wall: 500

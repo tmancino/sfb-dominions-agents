@@ -1,0 +1,56 @@
+# MA Ulm (nation 60) global enchantments.  All fields are checked against native spells.
+# MEASURED INERT, kept only as a floor for a future cheaper global: every
+# catalogued global costs 70-80 gems, so the cast-price gate always refuses
+# first and this one cannot fire.  Across 29 finished v12 games it refused
+# exactly nothing (0 of 5,400 recorded global refusals name it).  It was NOT
+# the reason no global was ever cast -- see agent/global_rituals.accumulation_hold.
+gem_trigger_by_path:
+  earth: 50
+# Priority is only a tie-break among currently beneficial, legal globals; it
+# never overrides demand, research, caster, active-global, or gem gates.
+priority_spell_ids: [1095, 1100, 1222, 1199]
+
+# Valuation contract (documents/magic-strategy-graph-audit-2026-09-10.md,
+# "The common valuation contract"): discounted expected benefit minus
+# acquisition, upkeep and opportunity cost.  A global is not cast at a stock
+# threshold; it is cast when the discounted benefit clears the cast price.
+valuation:
+  # MEASURED, no longer a declared hypothesis.  Evidence: every global this
+  # empire has ever got active across four finished v12 batches (round38,
+  # round39, round40, round42) -- 12 casts of Riches from Beneath, read from
+  # `belief_active_globals` where ours=1.  Observed life: median 52.5 turns,
+  # mean 51.2, and 8 of the 12 were STILL UP when the game ended, so even that
+  # mean is a censored lower bound.  Median remaining campaign at the moment of
+  # casting: 60.5 turns (min 31, max 125).
+  #
+  # Planning horizon for a global's benefit, in turns.  Held deliberately BELOW
+  # the measured 60.5-turn median remaining campaign, so the horizon never
+  # promises turns a real game has not got left.
+  benefit_horizon_turns: 50
+  # Per-turn chance the global is lost to a dispel or a dead caster.  The manual
+  # is explicit that globals can be dispelled and generally need their caster
+  # alive, so the benefit is discounted over the SURVIVABLE duration, not the
+  # nominal one.  MEASURED at 4 losses over 615 turns at risk = 0.0065/turn.
+  #
+  # The refuted placeholder was horizon 12 with hazard 0.06, a survivable
+  # duration of 8.21 turns -- one sixth of the measured life.  It priced EVERY
+  # global at a sixth of what it really pays, which is why only Riches from
+  # Beneath (whose gold-income base is large enough to clear even at a sixth)
+  # was ever cast, and why Earth Blood Deep Well was refused 287 times with
+  # "priced benefit does not clear the cast price" while the Earth pile stood
+  # at 80+ gems.  The measured pair gives a survivable duration of 42.53 turns,
+  # still below the measured mean life of 51.2.
+  dispel_hazard_per_turn: 0.0065
+  # Share of the observed gold income a global is credited with adding.
+  income_bonus_fraction: 0.25
+  # Forge-bonus levels Forge of the Ancients is credited with, priced with the
+  # same quote machinery the Dwarven Hammer uses.  Declared hypothesis: the
+  # native magnitude is not yet witnessed in an isolated game.
+  forge_bonus_levels: 2
+  # A global's caster must survive.  Require a fort at the casting lab.
+  require_fortified_caster: true
+rituals:
+  - {spell_id: 1095, name: Forge of the Ancients, school: 3, research: 6, path_id: 3, path_level: 5, gem_cost: 80}
+  - {spell_id: 1100, name: Mechanical Militia, school: 3, research: 8, path_id: 3, path_level: 5, gem_cost: 80}
+  - {spell_id: 1199, name: Riches from Beneath, school: 4, research: 6, path_id: 3, path_level: 5, gem_cost: 70}
+  - {spell_id: 1222, name: Earth Blood Deep Well, school: 4, research: 7, path_id: 3, path_level: 6, gem_cost: 80}

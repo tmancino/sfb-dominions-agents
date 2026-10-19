@@ -1,0 +1,7 @@
+# Costs apply only to bare MA Ulm Master Smiths; native quote rechecks eligibility.
+items:
+  - {item_id: 399, recipe: ulm_lightless_lantern, path: F, path_level: 1, gem: fire, cost: 3, construction: 7, bonus: 12}
+  - {item_id: 322, recipe: ulm_owl_quill, path: A, path_level: 1, gem: air, cost: 3, construction: 3, bonus: 6}
+  # Dom6 rule data verifies this recipe's path/level/bonus, but the native
+  # quote/equip adapters do not yet verify Skull Mentor payment or writing.
+  - {item_id: 374, recipe: ulm_skull_mentor, path: D, path_level: 2, gem: null, cost: null, construction: 5, bonus: 14, native_supported: false, funding_status: unknown}

@@ -1,0 +1,661 @@
+# The observation registry: EVERYTHING a player can read from a game, one entry each, whether
+# we can decode it yet or not (documents/obs-dims-and-overnight-campaigns.md section 2; user
+# direction 2026-09-03: one comprehensive list per game that every sub-agent reads from).
+#
+# Fields per entry:
+#   entity     game | province | unit | commander | nation | garrison | army | edge | message
+#   scope      game (constant for the game) | turn (re-read every turn)
+#   source     trn (policy-legal) | ftherlnd (god view: labels, critic, grader ONLY) | gamedata (static rules)
+#   status     decoded (oracle-confirmed reader) | partial (read, not fully confirmed) | open (not decoded)
+#   reader     the function that produces it, when decoded/partial
+#   wired      true when agent.perception carries it on the Observation today
+#   field      where it sits on the Observation (dotted), when wired
+#   volatility fixed | slow | fast (section 4.1)
+#   consumers  the sub-agents / lanes that read it
+#   evidence   the document or test that proves the reader, or the note that says why it is open
+schema = 1
+
+# ---- game-level ---------------------------------------------------------------------------
+[[obs]]
+name = "game.turn"
+entity = "game"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.decode_2h.read_header"
+wired = true
+field = "turn"
+volatility = "fast"
+consumers = ["all"]
+evidence = "documents/2h-format.md header words"
+
+[[obs]]
+name = "game.seat"
+entity = "game"
+scope = "game"
+source = "trn"
+status = "decoded"
+reader = "agent.lobby.identify_seat"
+wired = true
+field = "nation_id"
+volatility = "fixed"
+consumers = ["all"]
+evidence = "tests/dominions/test_lobby.py"
+
+[[obs]]
+name = "game.era"
+entity = "game"
+scope = "game"
+source = "gamedata"
+status = "decoded"
+reader = "agent.lobby.identify_seat"
+wired = false
+volatility = "fixed"
+consumers = ["lobby", "strategy", "nation_model"]
+evidence = "gamedata nations.era"
+
+[[obs]]
+name = "game.map.provinces"
+entity = "game"
+scope = "game"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+field = "provinces"
+volatility = "fixed"
+consumers = ["all"]
+evidence = "documents/trn-interior.md"
+
+[[obs]]
+name = "game.map.adjacency"
+entity = "edge"
+scope = "game"
+source = "trn"
+status = "partial"
+reader = "formats.trn_provinces.read_layout"
+wired = true
+field = "provinces[].neighbours"
+volatility = "fixed"
+consumers = ["province_tracker", "attack_odds", "threat", "border", "recon"]
+evidence = "532/536 edges mirrored on capture; no map file oracle"
+
+[[obs]]
+name = "game.map.coordinates"
+entity = "province"
+scope = "game"
+source = "trn"
+status = "partial"
+reader = "formats.trn_provinces.read_layout"
+wired = true
+field = "provinces[].x,y"
+volatility = "fixed"
+consumers = ["border", "recon"]
+evidence = "inside the map image on capture; unconfirmed against the .map"
+
+[[obs]]
+name = "game.nations_present"
+entity = "game"
+scope = "game"
+source = "trn"
+status = "open"
+volatility = "fixed"
+consumers = ["nation_model", "political", "strategy"]
+evidence = "no reader: nations are seen only as they appear (owners, armies); the lobby records opponents when it made the game"
+
+[[obs]]
+name = "game.settings.thrones_required"
+entity = "game"
+scope = "game"
+source = "setup"
+status = "decoded"
+reader = "arena.game_settings.from_engine_args"
+wired = true
+field = "nation_state.thrones_required"
+volatility = "fixed"
+consumers = ["throne_model", "strategy"]
+evidence = "immutable game-spec extra_args supplied by the runner; absent or malformed --requiredap remains unknown"
+
+[[obs]]
+name = "game.settings.global_slots"
+entity = "game"
+scope = "game"
+source = "setup"
+status = "decoded"
+reader = "arena.game_settings.from_engine_args"
+wired = true
+field = "nation_state.global_slots"
+volatility = "fixed"
+consumers = ["magic"]
+evidence = "the engine's own --help: '--globals X  Global Enchantment slots 3-9 (default 5)'; an absent flag means the documented default, a value outside 3-9 stays unknown"
+
+# ---- province -----------------------------------------------------------------------------
+[[obs]]
+name = "province.names"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+field = "provinces[].name,original_name"
+volatility = "fixed"
+consumers = ["all"]
+evidence = "documents/trn-interior.md"
+
+[[obs]]
+name = "province.owner"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+field = "provinces[].owner"
+volatility = "slow"
+consumers = ["province_tracker", "attack_odds", "political", "strategy"]
+evidence = "documents/trn-interior.md (0 = unowned OR fogged)"
+
+[[obs]]
+name = "province.fort"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+field = "provinces[].has_fort"
+volatility = "slow"
+consumers = ["province_value", "attack_odds", "threat"]
+evidence = "Demolish Fort differential, documents/trn-interior.md"
+
+[[obs]]
+name = "province.lab"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+field = "provinces[].has_lab"
+volatility = "slow"
+consumers = ["magic", "province_value"]
+evidence = "Demolish Lab differential, documents/trn-interior.md"
+
+[[obs]]
+name = "province.defense"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+field = "provinces[].defense"
+volatility = "slow"
+consumers = ["attack_odds", "threat", "economy"]
+evidence = "exact value match 25 -> 30, documents/trn-interior.md"
+
+[[obs]]
+name = "province.gem_income"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+field = "provinces[].gem_income"
+volatility = "fixed"
+consumers = ["province_value", "magic"]
+evidence = "scoreboard cross-check, documents/trn-interior.md"
+
+[[obs]]
+name = "province.scales"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+volatility = "slow"
+consumers = ["province_value", "nation_model"]
+evidence = "six i8 at +45..+50, sign reversed vs the designer; capital == designed god on probe_inferno (one specimen)"
+field = "provinces[].scales"
+
+[[obs]]
+name = "province.population"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "open"
+volatility = "slow"
+consumers = ["province_value", "economy"]
+evidence = "candidate fields +72/+74, documents/trn-interior.md 'Population and unrest -- a candidate differential, not closed'"
+
+[[obs]]
+name = "province.unrest"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "open"
+volatility = "fast"
+consumers = ["economy", "province_value"]
+evidence = "candidate fields +78/+80, same section"
+
+[[obs]]
+name = "province.income"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "open"
+volatility = "slow"
+consumers = ["province_value", "economy"]
+evidence = "not located; nation.income is decoded at nation level"
+
+[[obs]]
+name = "province.resources"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "open"
+volatility = "slow"
+consumers = ["province_value", "economy"]
+evidence = "not located"
+
+[[obs]]
+name = "province.population_type"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "partial"
+reader = ""
+wired = false
+volatility = "fixed"
+consumers = ["independents", "recruit"]
+evidence = "field +32 of a neighbour's record varies with the garrison family (capture); no oracle"
+
+[[obs]]
+name = "province.dominion_candles"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "open"
+volatility = "slow"
+consumers = ["dominion_tracker", "strategy"]
+evidence = "not located; nation.dominion is decoded at nation level"
+
+[[obs]]
+name = "province.magic_sites"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "partial"
+volatility = "fixed"
+consumers = ["province_value", "magic", "recon"]
+evidence = "u16 slots at +0..+6: thrones from turn 1 and the capital sites seen; slots beyond four unmeasured; searched sites unverified"
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+field = "provinces[].sites"
+
+[[obs]]
+name = "province.throne"
+entity = "province"
+scope = "game"
+source = "trn"
+status = "decoded"
+volatility = "fixed"
+consumers = ["throne_model", "strategy", "province_value"]
+evidence = "a site slot holding a MagicSites id of rarity 11/12/13 (= level 1/2/3): 6 thrones on each inferno build, 8 in capture incl. a level 2"
+reader = "formats.trn_provinces.thrones"
+wired = true
+field = "thrones"
+
+[[obs]]
+name = "province.terrain"
+entity = "province"
+scope = "game"
+source = "trn"
+status = "decoded"
+volatility = "fixed"
+consumers = ["border", "attack_odds", "recon"]
+evidence = "u32 at field +90 == the .map #terrain mask, 29/29 on inferno (tests/dominions/fixtures/probe_inferno)"
+
+# ---- independents and other armies ------------------------------------------------------
+reader = "formats.trn_provinces.read_provinces"
+wired = true
+field = "provinces[].terrain"
+
+[[obs]]
+name = "garrison.two_lines"
+entity = "garrison"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_garrisons.read_garrisons"
+wired = true
+field = "garrisons"
+volatility = "slow"
+consumers = ["independents", "attack_odds", "recon"]
+evidence = "18 records exact vs ftherlnd across 3 games (PR #1366)"
+
+[[obs]]
+name = "army.foreign_units_partial"
+entity = "army"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.decode_2h.unit_records"
+wired = true
+field = "sightings"
+volatility = "fast"
+consumers = ["nation_model", "army_composition", "threat", "political"]
+evidence = "41 of 98 Marignon units shown on capture: a lower bound"
+
+# ---- own units and commanders ------------------------------------------------------------
+[[obs]]
+name = "unit.own"
+entity = "unit"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.decode_2h.unit_records"
+wired = true
+field = "units"
+volatility = "fast"
+consumers = ["military", "attack_odds", "battle", "economy"]
+evidence = "instance, type, hp, squad, province, nation (documents/2h-format.md)"
+
+[[obs]]
+name = "commander.detail"
+entity = "commander"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_commanders"
+wired = false
+volatility = "fast"
+consumers = ["military", "magic", "battle"]
+evidence = "name, led squads, innate paths (documents/trn-interior.md commander interior)"
+
+[[obs]]
+name = "commander.items"
+entity = "commander"
+scope = "turn"
+source = "trn"
+status = "partial"
+reader = "formats.trn_commanders"
+wired = false
+volatility = "slow"
+consumers = ["magic", "battle", "items"]
+evidence = "tests/dominions/test_item_decode.py"
+
+[[obs]]
+name = "commander.afflictions"
+entity = "commander"
+scope = "turn"
+source = "trn"
+status = "open"
+volatility = "slow"
+consumers = ["military", "battle"]
+evidence = "documents/trn-interior.md: needs a wounded-and-alive specimen"
+
+[[obs]]
+name = "commander.magic_paths_effective"
+entity = "commander"
+scope = "turn"
+source = "gamedata"
+status = "decoded"
+reader = "formats.trn_commanders"
+wired = false
+volatility = "slow"
+consumers = ["magic"]
+evidence = "innate paths from BaseU; empowerment/items not yet added"
+
+# ---- own nation ----------------------------------------------------------------------------
+[[obs]]
+name = "nation.provinces"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_nation.read_nation_state"
+wired = true
+field = "nation_state.provinces"
+volatility = "slow"
+consumers = ["province_tracker", "strategy"]
+evidence = "score-series oracle, four nations, nine turns"
+
+[[obs]]
+name = "nation.dominion"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_nation.read_nation_state"
+wired = true
+field = "nation_state.dominion"
+volatility = "slow"
+consumers = ["dominion_tracker", "strategy"]
+evidence = "same"
+
+[[obs]]
+name = "nation.research_total"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_nation.read_nation_state"
+wired = true
+field = "nation_state.research"
+volatility = "slow"
+consumers = ["magic", "strategy"]
+evidence = "same"
+
+[[obs]]
+name = "nation.research_per_school"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.research_levels.read"
+wired = true
+field = "nation_state.research_levels"
+volatility = "slow"
+consumers = ["magic", "research_tracker"]
+evidence = "the research block's seven school levels, anchored on the reconstruction ID-list sentinel; two UI witnesses (developed and early Ulm) and read every turn by agent/perception.py. Unreadable geometry leaves the field None with nation_state.research_levels_decode_error set."
+
+[[obs]]
+name = "nation.gem_income"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_nation.read_nation_state"
+wired = true
+field = "nation_state.gem_income"
+volatility = "slow"
+consumers = ["magic", "economy"]
+evidence = "same"
+
+[[obs]]
+name = "nation.gold_stock"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_nation.read_nation_state"
+field = "nation_state"
+wired = true
+volatility = "fast"
+consumers = ["economy", "military", "magic", "allocator"]
+evidence = "uint32 at nation-record +8, measured 2026-09-03 on seven files and two nations: Ulm 1068@t2 -> 7083@t16 (recruiting one 7-gold unit a turn on ~450 income), +382 across a held turn, and a different value in each of four turn-17 variants of the same turn; Pythium 958@t9"
+
+[[obs]]
+name = "nation.gem_stock"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+volatility = "fast"
+consumers = ["magic", "recon"]
+evidence = "Dominions 6.36 formats/gem_treasury.py: variable pretender name plus checked nation-array geometry, nine uint32 stocks; native UI Earth transfer/refund and all-path stock witnesses. 170 nation snapshots across Ulm/Arcoscephale/Pythium/Marignon pass structural checks; 49 player/master pairs agree (not independent UI oracles). Perception exposes gem_stock_by_path; unsupported geometry is None. Path-specific allocator currencies preserve non-fungibility; pooled gems remains unavailable. Evidence: documents/thug-equipment-audit-2026-09-09.md."
+
+[[obs]]
+name = "nation.active_globals"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_globals.active_globals"
+wired = true
+field = "nation_state"
+volatility = "slow"
+consumers = ["magic"]
+evidence = "the client's F6 screen, read out of the array that follows the mercenary auction table: 46-byte records carrying caster, enchantment number, spell id and owning nation. Proven 2026-09-15 by a three-way capture pair (one hosted turn, identical orders but the spell) plus the Marignon AI's own Dark Skies, which was already in the held branch. Empty in seven fixture turn files from four other games; an unreadable array leaves the key ABSENT so the global selector refuses instead of reading silence as 'none up'. See formats/trn_globals.py."
+
+[[obs]]
+name = "nation.income"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_scores.read_score_rows"
+wired = true
+field = "nation_scores"
+volatility = "slow"
+consumers = ["economy", "strategy"]
+evidence = "score row == scores.html (probe_inferno); trn_nation.read_nation_state returned zeros on that map -- its offsets are not general"
+
+[[obs]]
+name = "nation.treasury"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "open"
+volatility = "fast"
+consumers = ["economy"]
+evidence = "not located"
+
+[[obs]]
+name = "nation.pretender_own"
+entity = "nation"
+scope = "game"
+source = "trn"
+status = "decoded"
+reader = "formats.pretender_design.read_pretender"
+wired = false
+volatility = "fixed"
+consumers = ["strategy", "magic"]
+evidence = "byte-exact build/read of the newlords file"
+
+# ---- messages, reports, other nations -----------------------------------------------------
+[[obs]]
+name = "message.turn_reports"
+entity = "message"
+scope = "turn"
+source = "trn"
+status = "open"
+volatility = "fast"
+consumers = ["political", "threat", "nation_model", "recon"]
+evidence = "battle reports, events, diplomacy messages: not decoded"
+
+[[obs]]
+name = "battle.report_own"
+entity = "battle"
+scope = "turn"
+source = "trn"
+status = "decoded"
+volatility = "fast"
+reader = "formats.trn_battles.find_battles"
+field = "battles"
+wired = true
+consumers = ["army_composition", "attack_odds", "battle", "tactics", "indep_model", "nation_model"]
+evidence = "decoded 2026-09-03: per battle, both sides' START roster by unit type plus every commander's squads, placement, order, target and formation; casualties from the live array. The playback (die rolls) after the blocks is still opaque."
+
+[[obs]]
+name = "message.battle"
+entity = "message"
+scope = "turn"
+source = "trn"
+status = "decoded"
+volatility = "fast"
+reader = "formats.message_outcomes.battle_outcome + formats.message_battles.summaries"
+field = "messages"
+wired = true
+consumers = ["battle_log"]
+evidence = "the native type-4 inbox message, already carried on Observation.messages: `battle_outcome` gives winner_side / observer_side / the opponent's reported name from explicit native English result text, and `battle_summary` joins the `_VCR` replay header the native reader selects by seed (province_id, attacker_nation, defender_nation, mode) to the BCD summary table (per side and per unit type: committed, survived, killed; province defence kept separate). Unlike `battle.report_own` this does not infer death from the live survivor array, so it sees a battle we DEFENDED with no ground changing hands. Verified over the 48 real turn files of the four finished v12-round18 games: 78 battles, 47 of them ones we defended."
+
+[[obs]]
+name = "message.diplomacy"
+entity = "message"
+scope = "turn"
+source = "trn"
+status = "partial"
+volatility = "fast"
+reader = "agent.beliefs.peace_offers.reply_in"
+field = "messages"
+wired = true
+consumers = ["peace_offers"]
+evidence = "the ANSWER to a non-aggression pact we proposed, matched on the fixed halves of the engine's own sentences in the shipped dom6_amd64 binary -- `The proposed peace and non-aggression pact between %s and %s has been accepted.` and `...there shall be no non-aggression pacts between %s and %s.` -- carried on Observation.messages beside the battle decode. PARTIAL on purpose: only these two sentences are read, the nations in them are resolved by game-data NAME (the inbox names nations that way everywhere: `Eriu attacked Vanheim and won.`), the message's own type code has never been captured, and the INCOMING proposal (`Let it be known that %s proposes peace...`) is deliberately not read because accepting one is a client verb whose order bytes do not exist yet"
+
+[[obs]]
+name = "nation.other.scoregraphs"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "decoded"
+volatility = "slow"
+consumers = ["nation_model", "strategy", "throne_model"]
+evidence = "22-byte rows per nation per turn near the file end; every column of every turn-2 row == scores.html on probe_inferno; present for all nations there and in capture"
+reader = "formats.trn_scores.read_score_rows"
+wired = true
+field = "nation_scores"
+
+[[obs]]
+name = "nation.other.pretender_seen"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "partial"
+reader = "formats.decode_2h.unit_records"
+wired = true
+field = "sightings"
+volatility = "slow"
+consumers = ["nation_model", "strategy"]
+evidence = "appears as a foreign unit sighting when on the field (capture: 5 pretenders at province 65529 = off-map pool)"
+
+[[obs]]
+name = "nation.other.god_scales"
+entity = "nation"
+scope = "game"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_nation.read_god_titles"
+wired = true
+field = "gods"
+volatility = "fixed"
+consumers = ["dominion_footprint", "nation_model"]
+evidence = "six i8 in every god-title record (`scales6`), stored sign-reversed like the province field; v12-round22/g001 2026-09-18: negating nation 79's gave (2,0,-3,3,-2,-2), exactly its capital's decoded scales, and nation 60's gave our own pretender spec on all six axes"
+
+[[obs]]
+name = "province.events"
+entity = "province"
+scope = "turn"
+source = "trn"
+status = "decoded"
+reader = "formats.trn_events.read_events"
+wired = true
+field = "events"
+volatility = "fast"
+evidence = "10,048 messages / 818 distinct read from 1,500 turn files (2026-09-05, gamedata/event_messages.json); XOR-0x4f strings after the fields marker of each province record"
+
+[[obs]]
+name = "score.page"
+entity = "nation"
+scope = "turn"
+source = "trn"
+status = "partial"
+reader = "formats.trn_scores"
+wired = true
+field = "nation_scores"
+volatility = "fast"
+evidence = "the .trn score rows == scores.html (memory: trn decodes); stale by turn_index -- a snapshot, not this turn"

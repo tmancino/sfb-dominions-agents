@@ -1,0 +1,9 @@
+# Utility weights, not measured candle gains or win probabilities.
+capital: 10.0
+owned: 5.0
+fort_bonus: 0.5
+lab_bonus: 0.5
+declared_enemy: 3.0
+neutral_or_independent: 2.0
+future_conquest: 1.0
+unknown_owner: 0.0

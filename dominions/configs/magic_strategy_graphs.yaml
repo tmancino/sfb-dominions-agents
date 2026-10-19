@@ -1,0 +1,561 @@
+schema: dominions_magic_graph_v1
+# Requirements are from this run's Dom6 gamedata, not transcript numbers.
+# Corpus recipes are hypotheses requiring current target evaluation.
+profiles:
+  - id: ma_ulm_black_lord_raider
+    nation_ids: [60]
+    role: thug
+    chassis_type: 70
+    escort_type: 69
+    escort_min: 5
+    equipment_gold: 0
+    initial_recruit_gold: 450
+    evidence_status: experimental_native_comparison
+    acquisition: recruit
+    paths: {}
+    source: {doc: 'yt:6sQuvHTPbgM', chunks: [30, 31, 32]}
+    equipment_policy: minimal_verified_kit_for_target
+    script_policy: commander_attack_from_rear_knights_hold_attack_rear
+    counters: [strong_field_army, cavalry_counters, immobilization, hostile_magic]
+  - id: ma_ulm_black_lord_raider_screened
+    nation_ids: [60]
+    role: thug
+    chassis_type: 70
+    escort_type: 69
+    escort_min: 5
+    equipment_gold: 0
+    initial_recruit_gold: 450
+    evidence_status: experimental_native_comparison
+    acquisition: recruit
+    paths: {}
+    source: {doc: black-lord-expansion-evaluation-2026-09-07, section: screened_script_experiment}
+    equipment_policy: minimal_verified_kit_for_target
+    script_policy: commander_stay_behind_knights_hold_attack_rear
+    counters: [strong_field_army, cavalry_counters, immobilization, hostile_magic]
+    matchup_observations:
+      - opponent_type: 289
+        opponent_count: 110
+        province_defense: 1
+        terrain: plains
+        wins: 0
+        trials: 3
+        source_games: 1
+        source: /tmp/astra-knights-pythium-20260907/results.json
+        source_sha256: 66ab5a64e1826dc2e4706f787b753736e19928ced02baa85db9dc062734390a2
+        scope: fixed generic recipe; clone trials; descriptive outcomes, not live odds
+      - opponent_nation: 61
+        opponent_mix: {218: 33, 217: 40}
+        province_defense: 20
+        terrain: plains
+        wins: 0
+        trials: 3
+        source_games: 1
+        source_profile: "5"
+        soldiers_death_bounds: [[5, 5], [5, 5], [4, 5]]
+        commanders_death_bounds: [[0, 0], [1, 1], [1, 1]]
+        mounts_death_bounds: [[4, 5], [6, 6], [5, 6]]
+        source: /tmp/astra-knights-marignon-pd20-20260907/results.json
+        source_sha256: f3cd998e2a8532fc38b03b5d6e58c1020401889f67118385f2a30fb359059779
+        scope: fixed fresh-unit recipe; clone trials; descriptive outcomes, not live odds
+  - id: ma_ulm_black_lord_raider_screened_10
+    nation_ids: [60]
+    role: thug
+    chassis_type: 70
+    escort_type: 69
+    escort_min: 10
+    equipment_gold: 0
+    initial_recruit_gold: 750
+    evidence_status: experimental_native_comparison
+    acquisition: recruit
+    paths: {}
+    source: {doc: black-lord-expansion-evaluation-2026-09-07, section: screened_script_experiment}
+    equipment_policy: minimal_verified_kit_for_target
+    script_policy: commander_stay_behind_knights_hold_attack_rear
+    counters: [strong_field_army, cavalry_counters, immobilization, hostile_magic]
+    matchup_observations:
+      - opponent_type: 289
+        opponent_count: 110
+        province_defense: 1
+        terrain: plains
+        wins: 0
+        trials: 3
+        source_games: 1
+        source: /tmp/astra-knights-pythium-20260907/results.json
+        source_sha256: 66ab5a64e1826dc2e4706f787b753736e19928ced02baa85db9dc062734390a2
+        scope: fixed generic recipe; clone trials; descriptive outcomes, not live odds
+      - opponent_nation: 61
+        opponent_mix: {218: 33, 217: 40}
+        province_defense: 20
+        terrain: plains
+        wins: 2
+        trials: 3
+        source_games: 1
+        source_profile: "10"
+        soldiers_death_bounds: [[2, 2], [2, 2], [4, 5]]
+        commanders_death_bounds: [[0, 0], [0, 0], [0, 0]]
+        mounts_death_bounds: [[2, 3], [0, 2], [1, 5]]
+        source: /tmp/astra-knights-marignon-pd20-20260907/results.json
+        source_sha256: f3cd998e2a8532fc38b03b5d6e58c1020401889f67118385f2a30fb359059779
+        scope: fixed fresh-unit recipe; clone trials; descriptive outcomes, not live odds
+  - id: ma_ulm_black_lord_raider_coordinated
+    nation_ids: [60]
+    role: thug
+    chassis_type: 70
+    escort_type: 69
+    escort_min: 5
+    equipment_gold: 0
+    initial_recruit_gold: 450
+    evidence_status: experimental_native_comparison
+    acquisition: recruit
+    paths: {}
+    source: {doc: black-lord-expansion-evaluation-2026-09-07, section: coordinated_script_experiment}
+    equipment_policy: minimal_verified_kit_for_target
+    script_policy: commander_and_knights_attack_together
+    counters: [strong_field_army, cavalry_counters, immobilization, hostile_magic]
+  - id: ma_ulm_black_lord_raider_10
+    nation_ids: [60]
+    role: thug
+    chassis_type: 70
+    escort_type: 69
+    escort_min: 10
+    equipment_gold: 0
+    initial_recruit_gold: 750
+    evidence_status: experimental_native_comparison
+    acquisition: recruit
+    paths: {}
+    source: {doc: 'yt:6sQuvHTPbgM', chunks: [30, 31, 32]}
+    equipment_policy: minimal_verified_kit_for_target
+    script_policy: commander_attack_from_rear_knights_hold_attack_rear
+    counters: [strong_field_army, cavalry_counters, immobilization, hostile_magic]
+  - id: earth_clockwork_reinforcement
+    nation_ids: []
+    role: summoned_troops
+    acquisition: ritual
+    spell_id: 1088
+    paths: {E: 2}
+    research: {school: 3, level: 4}
+    gem_path: E
+    gem_cost: 9
+    source: {doc: gamedata.spells, row: 1088}
+    equipment_policy: none
+    script_policy: integrate_with_province_army
+    counters: [fatigue_exhaustion, incompatible_leadership, adverse_terrain]
+  - id: earth_mechanical_reinforcement
+    nation_ids: []
+    role: summoned_troops
+    acquisition: ritual
+    spell_id: 1096
+    paths: {E: 2}
+    research: {school: 3, level: 6}
+    gem_path: E
+    gem_cost: 15
+    source: {doc: gamedata.spells, row: 1096}
+    equipment_policy: none
+    script_policy: integrate_with_province_army
+    counters: [incompatible_leadership, adverse_terrain, hostile_magic]
+  - id: earth_troll_king_combatant
+    nation_ids: []
+    role: combatant_candidate
+    acquisition: ritual
+    spell_id: 1033
+    chassis_type: 519
+    paths: {E: 4}
+    research: {school: 0, level: 6}
+    gem_path: E
+    gem_cost: 65
+    source: {doc: 'yt:nYTy6ouhMF4', chunks: [53]}
+    equipment_policy: target_resistances_sustain_and_damage
+    script_policy: verified_chassis_buffs_then_role_action
+    counters: [anti_regeneration, fatigue, armor_negating_damage, magic_resistance_checks]
+  - id: astral_earth_golem_combatant
+    nation_ids: []
+    role: combatant_candidate
+    acquisition: ritual
+    spell_id: 1097
+    chassis_type: 471
+    paths: {S: 3, E: 2}
+    research: {school: 3, level: 6}
+    gem_path: S
+    gem_cost: 35
+    source: {doc: 'yt:lAfVuTl2IfU', chunks: [56]}
+    equipment_policy: target_resistances_sustain_damage_and_mobility
+    script_policy: verified_chassis_buffs_then_role_action
+    counters: [anti_construct, magic_duel, unsupported_mobility, dedicated_counter_thug]
+  # Phoenix Pyre variant of the SAME Golem Construction acquisition (spell 1097),
+  # so `acquisition`/`paths`/`research`/`gem_path`/`gem_cost` stay byte-identical to
+  # the entry above -- those five fields are pinned against gamedata by
+  # magic_strategy.validate_ritual_rules and describe the SUMMON, not the buff.
+  # What differs is the combat package, and every number below was read out of
+  # gamedata/gamedata.sqlite3 this session rather than taken from the source video:
+  #   * Phoenix Pyre is spells.id 873: school 1 (Alteration, per the school map in
+  #     formats/nation_orders.py) level 7, path1 0 (F) level 2, gemcost 0,
+  #     fatiguecost 20.
+  #   * effects_spells record 873 is effect_number 23 ("Bless/Buff (Type II)") with
+  #     ritual 0, range_base 0 and area_base 0 -- the same self-only shape as
+  #     Personal Mistform (776) and Invulnerability (842), and UNLIKE Mistform (811)
+  #     or Body Ethereal (796), which carry range_base 10. So this is an in-battle
+  #     SELF buff: the Golem must cast it on itself. The video's "cast it on the
+  #     Golem" framing is not what our own data says, and the difference matters --
+  #     it is why the Golem, not a Master Smith, is the unit that needs Fire 2.
+  #   * raw_argument 134217728 (2^27) is an opaque buff-flag bit. Our gamedata has
+  #     no table that decodes effect-23 buff bits, so the video's specific claims
+  #     (fire melee, no fatigue-out, rebirth) are NOT verified here and must not be
+  #     treated as established. Only the cast requirements above are established.
+  #   * BaseU 471 (Golem) reads F blank -- no native Fire at all (its only native
+  #     path is S 2) -- and reinvigoration blank, with enc 0, hp 85, prot 6,
+  #     fireres 15, mor 50 (the morale-50 mindless convention), inanimate 1,
+  #     magicbeing 1. Slots: hand 2, head 1, body 1, foot 1, misc 2.
+  # Fire 2 therefore has to be carried by the Golem itself. Two forged items reach
+  # it without any empowerment, and both are gamedata rows, not estimates:
+  # BaseI 264 Robe of the Magi (body, constlevel 7, F+1, S+1, E+1, reinvigoration 5)
+  # and BaseI 400 Skull of Fire (misc, constlevel 7, F+1). They occupy two
+  # non-colliding slots, sum to Fire 2, and the Robe's reinvigoration 5 is the
+  # sustain answer for the 20-fatigue cast, so the blood-path Reinvigoration spell
+  # (1383: school 6 Blood level 1, path B 1, 1 slave) is NOT required for this
+  # build. BaseI 446 The Forbidden Light (misc, constlevel 9, F+2) is the
+  # one-item alternative and needs Construction 9 instead.
+  - id: astral_earth_golem_phoenix_pyre_combatant
+    nation_ids: []
+    role: combatant_candidate
+    acquisition: ritual
+    spell_id: 1097
+    chassis_type: 471
+    paths: {S: 3, E: 2}
+    research: {school: 3, level: 6}
+    gem_path: S
+    gem_cost: 35
+    source: {doc: 'yt:6sQuvHTPbgM-lucidtactics-obscure-strategies', cross_checked: gamedata.spells, rows: [873, 1097], items: [264, 400, 446]}
+    evidence_status: public_requirements_verified_execution_pending
+    equipment_policy: fire_two_and_reinvigoration_for_self_cast_phoenix_pyre
+    script_policy: self_cast_phoenix_pyre_then_role_action
+    # Extra requirements this variant carries ON TOP of the summon above. These are
+    # descriptive planning facts; nothing here authorizes a cast, and the live
+    # nine-gate pipeline still has to observe each one for the current turn.
+    combat_buff:
+      spell_id: 873
+      name: Phoenix Pyre
+      research: {school: 1, level: 7}
+      caster: chassis_self
+      caster_paths: {F: 2}
+      gem_cost: 0
+      fatigue_cost: 20
+      target: self_only
+      basis: 'spells row 873 + effects_spells record 873 (range_base 0, area_base 0)'
+    chassis_native_paths: {S: 2}
+    chassis_native_reinvigoration: 0
+    equipment_candidates:
+      - {item_id: 264, name: Robe of the Magi, slot: body, construction: 7, grants: {F: 1, S: 1, E: 1}, reinvigoration: 5}
+      - {item_id: 400, name: Skull of Fire, slot: misc, construction: 7, grants: {F: 1}}
+      - {item_id: 446, name: The Forbidden Light, slot: misc, construction: 9, grants: {F: 2, S: 2}}
+    counters: [anti_construct, magic_duel, unsupported_mobility, dedicated_counter_thug, fire_resistance, mindless_scripting_limits]
+  - id: fire_drake_army_support
+    nation_ids: []
+    role: summoned_troops
+    acquisition: ritual
+    spell_id: 965
+    paths: {F: 2}
+    research: {school: 0, level: 4}
+    gem_path: F
+    gem_cost: 6
+    source: {doc: gamedata.spells, row: 965}
+    equipment_policy: none
+    script_policy: separate_breath_support_with_friendly_fire_screen
+    counters: [fire_resistance, friendly_fire, missile_fire, incompatible_leadership]
+  - id: ma_ulm_iron_angel_army_support
+    nation_ids: [60]
+    role: combatant_candidate
+    acquisition: ritual
+    spell_id: 455
+    chassis_type: 1975
+    paths: {E: 5, S: 2}
+    research: {school: 0, level: 8}
+    gem_path: E
+    gem_cost: 25
+    source: {doc: gamedata.spells, row: 455}
+    equipment_policy: minimal_target_specific_sustain_resistance_and_damage
+    script_policy: army_support_or_verified_flying_raid
+    counters: [dedicated_counter_thug, hostile_magic, unsupported_equipment, isolated_deployment]
+  - {"id": "air_gryphon_reinforcement", "nation_ids": [60], "role": "summoned_troops", "acquisition": "ritual", "spell_id": 969, "paths": {"A": 2}, "research": {"school": 0, "level": 4}, "gem_path": "A", "gem_cost": 9, "source": {"doc": "gamedata.spells", "row": 969}, "equipment_policy": "none", "script_policy": "integrate_with_province_army", "counters": ["missile_fire", "incompatible_leadership"], "evidence_status": "public_requirements_verified_execution_pending", "funding_source": "national_treasury"}
+  - {"id": "water_ice_drake_support", "nation_ids": [60], "role": "summoned_troops", "acquisition": "ritual", "spell_id": 972, "paths": {"W": 2}, "research": {"school": 0, "level": 4}, "gem_path": "W", "gem_cost": 7, "source": {"doc": "gamedata.spells", "row": 972}, "equipment_policy": "none", "script_policy": "separate_breath_support_with_friendly_fire_screen", "counters": ["cold_resistance", "friendly_fire"], "evidence_status": "public_requirements_verified_execution_pending", "funding_source": "national_treasury"}
+  - {"id": "nature_bog_beast_reinforcement", "nation_ids": [60], "role": "summoned_troops", "acquisition": "ritual", "spell_id": 961, "paths": {"N": 2, "W": 2}, "research": {"school": 0, "level": 3}, "gem_path": "N", "gem_cost": 5, "source": {"doc": "gamedata.spells", "row": 961}, "equipment_policy": "none", "script_policy": "integrate_with_province_army", "counters": ["poison_friendly_fire", "incompatible_leadership"], "evidence_status": "public_requirements_verified_execution_pending", "funding_source": "national_treasury"}
+  - {"id": "glamour_fay_footfolk_reinforcement", "nation_ids": [60], "role": "summoned_troops", "acquisition": "ritual", "spell_id": 990, "paths": {"G": 2, "N": 1}, "research": {"school": 0, "level": 4}, "gem_path": "G", "gem_cost": 12, "source": {"doc": "gamedata.spells", "row": 990}, "equipment_policy": "none", "script_policy": "integrate_with_province_army", "counters": ["hostile_magic", "incompatible_leadership"], "evidence_status": "public_requirements_verified_execution_pending", "funding_source": "national_treasury"}
+  - {"id": "blood_fiend_reinforcement", "nation_ids": [60], "role": "summoned_troops", "acquisition": "ritual", "spell_id": 1392, "paths": {"B": 2}, "research": {"school": 6, "level": 2}, "gem_path": "B", "gem_cost": 3, "source": {"doc": "gamedata.spells", "row": 1392}, "equipment_policy": "none", "script_policy": "integrate_with_province_army", "counters": ["holy_magic", "incompatible_leadership"], "evidence_status": "public_requirements_verified_execution_pending", "funding_source": "national_treasury"}
+  - {"id": "death_bane_combatant", "nation_ids": [60], "role": "combatant_candidate", "acquisition": "ritual", "spell_id": 954, "paths": {"D": 2}, "research": {"school": 0, "level": 3}, "gem_path": "D", "gem_cost": 7, "source": {"doc": "gamedata.spells", "row": 954}, "equipment_policy": "target_resistances_sustain_and_damage", "script_policy": "verified_chassis_buffs_then_role_action", "counters": ["holy_magic", "dedicated_counter_thug"], "evidence_status": "public_requirements_verified_execution_pending", "funding_source": "national_treasury"}
+# Directed dependencies; branches merge at validation, then recheck every turn.
+nodes:
+  - {id: objective, needs: [], evidence: objective_selected}
+  - {id: access, needs: [objective], evidence: acquisition_access}
+  - {id: resources, needs: [objective], evidence: resources_reserved}
+  - {id: acquire, needs: [access, resources], evidence: acquisition_observed}
+  - {id: leadership, needs: [acquire], evidence: compatible_leadership_verified}
+  - {id: equipment, needs: [acquire], evidence: equipment_verified}
+  - {id: script, needs: [acquire], evidence: script_verified}
+  - {id: validate, needs: [leadership, equipment, script], evidence: current_matchup_approved}
+  - {id: deploy, needs: [validate], evidence: current_movement_legal}
+  - {id: review, needs: [deploy], evidence: outcome_observed}
+
+# Mission hypotheses from documents/doctrine/military/thugs.md; not measured odds.
+missions:
+  province_raider:
+    roles: [thug, combatant_candidate]
+    purpose: Capture lightly defended provinces and disrupt income
+    evidence: [target_defense_estimated, escape_route_verified, counters_screened]
+  army_support:
+    roles: [thug, combatant_candidate, summoned_troops]
+    purpose: Add damage or protection to an existing army against a specific threat
+    evidence: [army_rendezvous_verified, marginal_battle_value_positive, counters_screened]
+  counter_thug:
+    roles: [thug, combatant_candidate]
+    purpose: Intercept an identified hostile combatant
+    evidence: [enemy_combatant_estimated, interception_verified, counters_screened]
+  army_breaker:
+    roles: [combatant_candidate]
+    purpose: Defeat an army including its expected mage support
+    evidence: [enemy_magic_estimated, full_army_matchup_approved, counters_screened]
+
+# Named gem-spend contingencies (agent/gem_spend_contingency.py).
+# Three finished v12-round2 campaigns, counted off belief_gem_stock: Earth was
+# the only currency ever spent (g000 1138 gained / 1130 spent), while Death
+# (436 / 0), Nature (222 / 0) and Blood (490 / 9) grew all game and were never
+# drawn on, with no recorded reason. Every entry below must either release gems
+# for a real outlet or say, in words, which precondition is missing.
+gem_spend_contingencies:
+  - id: surplus_above_window_demand
+    trigger: surplus_above_window_demand
+    status: live
+    floor_gems: 1
+    why: >-
+      Stock exceeds what one order a month per eligible caster could spend on
+      this path across the shared funding window, so the excess is priced by
+      measured catalogue demand instead of the national-income proxy and the
+      rituals we CAN cast stop being refused on an opportunity cost we were
+      never going to collect.
+  - id: hoard_without_outlet
+    trigger: hoard_without_outlet
+    status: live
+    # Revive Bane (7 gems) is the cheapest declared Death ritual, so a pile this
+    # size is unambiguously idle rather than saving for one more cast.
+    floor_gems: 20
+    why: >-
+      A real pile of this path has no castable declared ritual at all. Name the
+      cheapest declared ritual and the exact missing precondition -- research
+      level, or no living laboratory caster with the path -- rather than let a
+      dead currency look like an absence of demand for two hundred turns.
+  - id: idle_astral_funds_scouting
+    trigger: idle_path_funds_scouting
+    status: live
+    paths: [astral]
+    floor_gems: 2
+    why: >-
+      Early astral pearls with no castable astral ritual still have one live,
+      natively ranged outlet: Astral Projection (spell 643, 2 pearls) in
+      agent/astral_scouting.py. Record how many casts the pile funds so idle
+      pearls buy current intelligence instead of waiting for a ritual that this
+      empire's research and paths cannot yet reach.
+  - id: alchemy_surplus_to_astral
+    trigger: alchemy_surplus_to_astral
+    status: live
+    # Every non-astral, non-blood currency. Astral is the hub, not a source, and
+    # blood slaves are absent from the Convert Gems dialog entirely.
+    paths: [fire, air, water, earth, death, nature, glamour]
+    # Two gems buy one pearl, so a pile under two cannot convert at all.
+    floor_gems: 2
+    why: >-
+      Alchemy is BIDIRECTIONAL, at 2:1 in both directions, and an earlier version
+      of this entry claimed the opposite. The Convert Gems dialog gives every gem
+      row TWO click targets; three native sweeps only ever clicked the left one
+      ("(a) Convert two astral pearls to one air gem") and generalised "no
+      reverse row" from a test nobody had run. Hovering the RIGHT icon of the
+      Earth row reads "(E) Convert two earth gem to one astral pearl", and
+      clicking it moved real stock -- earth 40 -> 34 against pearls 1 -> 4 over
+      three clicks, 2:1 every time, with the commander block still decoding to
+      order=0 afterwards (documents/cast-forge.md, "the dialog has TWO arrows per
+      row"). The rulebook says the same, verbatim, on page 82 of dom6manual.pdf
+      (chunk rowid 317 of dom6manuals.index.sqlite3): "In general, alchemy can
+      only convert gems into Astral gems, or convert Astral gems into gems of any
+      other type. Either way, the rate is 2:1 old:new gems ... A commander can
+      only perform alchemy if he or she is in a province with a friendly
+      laboratory." So this fires when a path holds surplus above what one order a
+      month per eligible caster could spend AND astral is short of the pearls its
+      own castable catalogue wants, and it names the exact gems, the exact pearls
+      and the 2:1 rate. It fires as a real ORDER: alchemy still writes no order
+      byte, but the nation gem totals it changes are the very counters
+      formats/gem_treasury already reads, and a hand-written .2h hosted to the
+      client's own post-host totals exactly (documents/alchemy-write.md), so the
+      record names the alchemist and gem_treasury.convert does the trade. There
+      is no direct row between
+      two non-astral paths -- X -> Astral -> Y inside one turn costs an effective
+      4:1 -- and the four alchemy-NAMED spells in gamedata (759 Distill Gold, 778
+      Alchemical Transmutation, 825 Transmute Fire, 856 Earth Gem Alchemy) are a
+      different mechanism that pays out GOLD from Fire or Earth only.
+
+# ---------------------------------------------------------------------------
+# GEM DUMP GRAPH (agent/gem_spend_contingency.py: load_gem_dump_graph)
+#
+# Plain English: we keep piling up gems we never spend, and the one valve we
+# built for it -- alchemy into astral pearls -- shuts itself off exactly when it
+# is needed most. This section says, in order, what a surplus pile should try
+# before it converts, and how many pearls the astral hub is allowed to want even
+# when it cannot cast a single astral ritual.
+#
+# [lab] Counted off all 37 finished v12 belief stores
+# (scratchpad/v12-round*/g*/beliefs.sqlite3), summing every turn-to-turn rise and
+# fall of belief_gem_stock: Earth is the only currency this empire really cycles
+# (20,324 gained / 17,748 spent, 87.3%). Every other pile is mostly a hoard --
+# water 34.2%, fire 30.2%, death 26.9%, nature 26.2%, glamour 24.5%, air 22.6%,
+# blood 2.4%. Glamour, nature, water and blood were spent EXACTLY ZERO times in
+# 20, 19, 20 and 33 of the 37 games. The longest unbroken run of turns with a
+# pile over 20 gems and not one gem spent is 109 (glamour), 134 (nature), 127
+# (death) and 145 (blood).
+#
+# [lab] The valve shutting off, in one game. v12-round12/g001 alchemised 25 times
+# between turns 37 and 63 and then never again in 116 further turns. Glamour went
+# 4 -> 351. Meanwhile astral fell to 1 pearl at turn 126 and stayed there to turn
+# 179, and Astral Projection -- a live, ordered, 2-pearl scouting cast in
+# agent/astral_scouting.py, cast 733 times across 31 of these games -- stopped
+# dead at turn 125 for want of pearls. The cause is arithmetic, not judgement:
+# alchemy_plan() budgets conversion as (astral near-term RITUAL demand - astral
+# stock), so an empire with no castable astral ritual computes a budget of zero
+# and may never convert, however large the dead pile beside it.
+gem_dump_graph:
+  # Pearls the hub is allowed to want with no castable astral ritual at all.
+  # Counted the same way as everything else here: one order a month, one caster,
+  # over the shared funding window (configs/ritual_investments.yaml:
+  # funding_window_turns = 6), at Astral Projection's price of 2 pearls = 12.
+  # Not an appetite; the most one caster could actually spend on the one astral
+  # outlet this harness already orders.
+  hub_non_ritual_floor_pearls: 12
+  hub_floor_outlet: {spell_id: 643, name: Astral Projection, gem_cost: 2,
+                     module: agent.astral_scouting}
+
+  # Order of preference for a surplus pile. Conversion is LAST on purpose:
+  # alchemy is 2:1, so a gem spent on its own path is worth two gems sent
+  # through the hub. A pile only converts once its own path has nothing to buy.
+  precedence: [reserve_unlock, spend_own_path, convert_to_hub, record_blocker]
+
+  nodes:
+    - {id: measure, needs: [], evidence: stock_and_ceiling_observed}
+    - {id: reserve_unlock, needs: [measure], evidence: unlock_reservation_held}
+    - {id: spend_own_path, needs: [reserve_unlock], evidence: own_path_outlet_affordable}
+    - {id: convert_to_hub, needs: [spend_own_path], evidence: hub_shortfall_and_alchemist_present}
+    - {id: record_blocker, needs: [convert_to_hub], evidence: idle_pile_named_its_blocker}
+
+  # VERIFY EVERY NAME AGAINST THE INSTALLED RULES. Every id below was read out of
+  # gamedata.sqlite3 on 2026-09-17. Gem costs are deliberately absent: BaseI
+  # carries no gem-cost column, so a forged item's price is quoted natively or
+  # not at all. `kind` says which adapter spends it -- `forge` goes through
+  # agent/thug_equipment.py (exact BaseI name lookup), `ritual` through the
+  # summon catalogue, `order` through the named module.
+  outlets:
+    earth:
+      # [lab] Earth is the one path that already cycles, and thug gear is still
+      # not where it goes: of 513 applied forge_item orders across the 37 games,
+      # 471 were the same three research/booster items (399 Lightless Lantern,
+      # 322 Owl Quill, 295 Earth Boots) and only 42 were combat gear. Only those
+      # three item types ever reached a commander in belief_forged_item at all.
+      - {kind: forge, item_id: 29, name: Dwarven Hammer, construction: 3, paths: {E: 3},
+         role: forge_discount, why: "every later item is cheaper; chain-forged first"}
+      - {kind: forge, item_id: 4, name: Blacksteel Sword, construction: 1, paths: {E: 1},
+         role: thug_weapon, nation_rebate: 60}
+      - {kind: forge, item_id: 161, name: Blacksteel Kite Shield, construction: 1, paths: {E: 1},
+         role: thug_shield, nation_rebate: 60}
+      - {kind: forge, item_id: 231, name: Blacksteel Full Plate, construction: 1, paths: {E: 2},
+         role: thug_armor, nation_rebate: 60}
+      - {kind: forge, item_id: 330, name: Bracers of Protection, construction: 3, paths: {E: 1},
+         role: thug_protection, why: "Legions of Steel buffs the bracers AND the armour"}
+      - {kind: forge, item_id: 23, name: Main Gauche of Parrying, construction: 3, paths: {E: 1},
+         role: thug_defense}
+      - {kind: forge, item_id: 22, name: Greatsword of Sharpness, construction: 3, paths: {E: 1},
+         role: counter_thug, why: "armour-piercing; the answer to a high-protection thug"}
+      - {kind: ritual, spell_id: 1033, name: Troll King's Court, construction: null,
+         research: {school: 0, level: 6}, gem_cost: 65, role: high_path_earth_mage}
+    astral:
+      - {kind: order, spell_id: 643, name: Astral Projection, gem_cost: 2,
+         module: agent.astral_scouting, role: scouting}
+      - {kind: ritual, spell_id: 1097, name: Golem Construction,
+         research: {school: 3, level: 6}, gem_cost: 35, role: combatant}
+      - {kind: ritual, spell_id: 1181, name: The Eyes of God,
+         research: {school: 4, level: 5}, gem_cost: 50, role: global}
+      - {kind: forge, item_id: 369, name: Amulet of Antimagic, construction: 5, paths: {S: 1},
+         role: magic_resistance, why: "MA Ulm's base MR is 9, two below average"}
+    glamour:
+      # The worst hoard we have: 20 of 37 games spent not one glamour gem.
+      - {kind: forge, item_id: 256, name: Chain Mail of Displacement, construction: 5, paths: {G: 2},
+         role: thug_defense}
+      - {kind: forge, item_id: 342, name: Pendant of Luck, construction: 3, paths: {G: 1},
+         role: thug_survival}
+      - {kind: forge, item_id: 168, name: Lucky Coin, construction: 3, paths: {G: 2},
+         role: thug_survival}
+    water:
+      - {kind: forge, item_id: 329, name: Clam of Pearls, construction: 3, paths: {W: 1, N: 1},
+         role: gem_economy, why: "turns a dead water pile into the pearls the hub is short of"}
+      - {kind: forge, item_id: 54, name: Frost Brand, construction: 5, paths: {W: 1},
+         role: thug_weapon}
+    death:
+      - {kind: forge, item_id: 374, name: Skull Mentor, construction: 5, paths: {D: 2},
+         role: research}
+      - {kind: forge, item_id: 62, name: Skull Staff, construction: 5, paths: {D: 2},
+         role: path_booster}
+      - {kind: forge, item_id: 61, name: Wraith Sword, construction: 5, paths: {D: 2},
+         role: thug_weapon, why: "life drain answers chip damage and fatigue on a raider"}
+      - {kind: ritual, spell_id: 1183, name: Pale Riders,
+         research: {school: 4, level: 5}, gem_cost: 10, role: fast_flankers}
+    nature:
+      - {kind: forge, item_id: 382, name: Ring of Regeneration, construction: 5, paths: {N: 2},
+         role: thug_survival}
+      - {kind: forge, item_id: 176, name: Vine Shield, construction: 5, paths: {N: 2},
+         role: thug_defense}
+      - {kind: forge, item_id: 380, name: Amulet of Giants, construction: 5, paths: {N: 1},
+         role: thug_damage}
+    air:
+      - {kind: forge, item_id: 322, name: Owl Quill, construction: 3, paths: {A: 1},
+         role: research}
+      - {kind: forge, item_id: 294, name: Winged Shoes, construction: 5, paths: {A: 2},
+         role: thug_mobility}
+      - {kind: forge, item_id: 353, name: Storm Spool, construction: 5, paths: {A: 1},
+         role: shock_resistance}
+      - {kind: ritual, spell_id: 1027, name: Summon Great Eagles,
+         research: {school: 0, level: 6}, gem_cost: 8, role: siege_and_patrol}
+    fire:
+      - {kind: forge, item_id: 399, name: Lightless Lantern, construction: 7, paths: {F: 1},
+         role: research}
+      - {kind: forge, item_id: 12, name: Mace of Eruption, construction: 3, paths: {F: 1},
+         role: thug_weapon}
+    blood:
+      # Blood slaves are not on the Convert Gems dialog, so a blood pile can
+      # NEVER be dumped through the hub. 2.4% of all blood ever gained was spent.
+      # Naming no outlet here is the honest record, not an oversight.
+      []
+
+  # Where the outlet SHORTLIST came from. The ids above are gamedata; this is the
+  # human judgement about which of the hundreds of legal items are worth a dump.
+  # yt:1m0tLq5yS94 "Dominions 5 - Gem Dumps!" (LucidTactics, 70 min) was ingested
+  # into DATA/dominions/youtube-corpus on 2026-09-17 -- 2,164 caption cues -- and
+  # is the only corpus source that treats "I have too many of these gems" as its
+  # own question rather than a footnote to a build order.
+  #
+  # PROVENANCE WARNING, and it bit us twice in one day: this video is DOMINIONS 5,
+  # and its spoken item names are NOT Dominions 6 BaseI names. Every name it
+  # offers had to be re-looked-up before it could be written down here --
+  # "Chainmail of Displacement" is Chain Mail of Displacement (256), "Main-Gauche
+  # of Parrying" is Main Gauche of Parrying (23), "Hammer of the Mountain" is
+  # Hammer of the Mountains (26), "Amulet of Anti-Magic" is Amulet of Antimagic
+  # (369), "great eagles" is Summon Great Eagles (1027), "Eyes of God" is The Eyes
+  # of God (1181), "legions of whites" is Legion of Wights (1079). Two names it
+  # recommends -- Earthblood Deepwell and Chainmail of Displacement's Dom5
+  # spelling -- have no Dom6 row at all under the spoken form. This is the same
+  # failure that put "Black Steel Sword" into guides/MA-Ulm-guide.md.
+  sources:
+    - {doc: 'yt:1m0tLq5yS94', t: 2650, claim: "two earth globals worth the dump: Earthblood Deepwell and Riches from Beneath"}
+    - {doc: 'yt:1m0tLq5yS94', t: 2234, claim: "Bracers of Protection are worth it because Legions of Steel buffs the bracers AND the armour, doubling the protection you get from one cast"}
+    - {doc: 'yt:1m0tLq5yS94', t: 2009, claim: "the Sharpness swords are the dedicated answer to a high-protection thug; take the two-handed Greatsword when you do not need a shield"}
+    - {doc: 'yt:1m0tLq5yS94', t: 2105, claim: "Main Gauche of Parrying gives the most defence of any standard item, five earth gems, and two of them stack to +12"}
+    - {doc: 'yt:1m0tLq5yS94', t: 2289, claim: "path boosters at ten gems or less are all good ways to spend gems"}
+    - {doc: 'yt:1m0tLq5yS94', t: 3214, claim: "a big death surplus MEANS you do not have enough research; Skull Mentor is the fix"}
+    - {doc: 'yt:1m0tLq5yS94', t: 3281, claim: "Wraith Sword life drain answers both chip damage and fatigue on a raider, as long as the enemy is not undead"}
+    - {doc: 'yt:1m0tLq5yS94', t: 3328, claim: "Pale Riders, twenty lance-charging horsemen for ten gems, is under-cast"}
+    - {doc: 'yt:1m0tLq5yS94', t: 524,  claim: "air gems turn easily into thug items even when the nation has no air strategy"}
+    - {doc: 'yt:1m0tLq5yS94', t: 569,  claim: "Winged Shoes are almost never regretted: getting the right commander to the right province is a big deal"}
+    - {doc: 'yt:1m0tLq5yS94', t: 1044, claim: "the Frost Brand is the ubiquitous raiding weapon because its area cold damage lands whether the attack hits or misses"}
+    - {doc: 'yt:1m0tLq5yS94', t: 100,  claim: "Lightless Lanterns are one of the best research items in the game, but a trap without fire income or a Construction 6 plan"}
+    - {doc: 'yt:1m0tLq5yS94', t: 67,   claim: "the whole premise: a hundred gems burning a hole in your pocket is a decision you should already have a default answer for"}

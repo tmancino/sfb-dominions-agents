@@ -1,0 +1,82 @@
+# Composite agent spec: Kirk v2 Experimental
+# Assembled from independently trained ONNX heads with 5-phase curriculum.
+#
+# Load: CompositeAgent.from_spec("agents/kirk-v2-experimental.toml")
+# Train: python -m sfb.ml.train --spec agents/kirk-v2-experimental.toml
+# Ablate: python -m sfb.ml.autoresearch --spec agents/kirk-v2-experimental.toml --target movement
+
+[agent]
+id = "kirk-v2-experimental"
+
+[[agent.components]]
+role = "strategy"
+type = "llm_skill"
+skill = "tactical_review"    # Stage 2: LLM strategic overlay
+
+[[agent.components]]
+role = "energy_allocation"
+type = "rl_head"
+model = "te-kirk-eaf-head-v1"   # load from AI/models/rl/te-kirk-eaf-head-v1.toml
+
+[[agent.components]]
+role = "movement"
+type = "rl_head"
+model = "te-kirk-movement-head-v1"
+
+[[agent.components]]
+role = "firing"
+type = "rl_head"
+model = "te-kirk-fire-head-v1"
+
+[[agent.components]]
+role = "special_tactics"
+type = "rule"
+rule = "disengagement_protocol"  # Stage 2: deterministic rule
+
+[curriculum]
+[[curriculum.phases]]
+name = "strategic_situation"
+step_start = 0
+step_end = 25000
+active_rewards = ["outcome", "position"]
+
+[[curriculum.phases]]
+name = "energy_allocation"
+step_start = 25000
+step_end = 50000
+active_rewards = ["outcome", "position", "eaf"]
+
+[[curriculum.phases]]
+name = "movement"
+step_start = 50000
+step_end = 75000
+active_rewards = ["outcome", "position", "eaf", "movement"]
+
+[[curriculum.phases]]
+name = "firing"
+step_start = 75000
+step_end = 100000
+active_rewards = ["outcome", "position", "eaf", "movement", "combat"]
+
+[[curriculum.phases]]
+name = "special_tactics"
+step_start = 100000
+# no step_end = unbounded (runs until training stops)
+active_rewards = ["all"]
+
+[rubric]
+[[rubric.dimensions]]
+metric = "win_rate"
+weight = 0.40
+
+[[rubric.dimensions]]
+metric = "draw_rate"
+weight = -0.30
+
+[[rubric.dimensions]]
+metric = "loss_rate"
+weight = -0.20
+
+[[rubric.dimensions]]
+metric = "truncation_rate"
+weight = -0.10

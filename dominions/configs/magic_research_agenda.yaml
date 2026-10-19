@@ -1,0 +1,121 @@
+# Ordered hypotheses, not measured utilities. Explicit experiment milestones override.
+# caster_access_value: uncalibrated value of supplying a missing caster to current demand.
+# Only DB-validated battlefield spells with current path-specific gem evidence
+# and executable research items may steer live research.
+objectives:
+  - {id: strengthen_infantry, school: 4, level: 1, caster_access_value: 120, paths: {E: 2}, min_soldiers: 20, spell_id: 1109}
+  - {id: temper_infantry, school: 3, level: 2, caster_access_value: 120, paths: {E: 2}, min_soldiers: 20, min_armored_soldiers: 20, spell_id: 1086}
+  - {id: sustain_earth_casters, school: 0, level: 3, caster_access_value: 120, paths: {E: 2}, min_soldiers: 20, spell_id: 948}
+  # The only gemcost>0 spell on this agenda a bare Master Smith (native Earth 2)
+  # can actually cast: every other combat objective here is gemcost 0 (nothing
+  # for combat_gem_support's transfer logic to select) or gated on Earth 4
+  # (legions_infantry, unreached in live play). Without this, the gem-transfer
+  # machinery in agent/combat_gem_support.py has never had a legal spell to
+  # choose from in any game this session (documents/combat-gem-support-fix-2026-09-15.md).
+  - {id: summon_earth_elemental, school: 0, level: 3, caster_access_value: 100, paths: {E: 1}, min_soldiers: 20, spell_id: 949}
+  # DB-validated Evocation spells 453/454 require E1+H1 on the same current
+  # owned commander.  The path gate is native; caster names/types are not.
+  - {id: iron_darts, school: 2, level: 3, caster_access_value: 140, paths: {E: 1, H: 1}, min_soldiers: 20, spell_id: 453}
+  - {id: iron_blizzard, school: 2, level: 6, caster_access_value: 180, paths: {E: 1, H: 1}, min_soldiers: 20, spell_id: 454}
+  - {id: quill_research, school: 3, level: 3, caster_access_value: 120, paths: {A: 1}, min_researchers: 4, gem: air, stock: 3, item_id: 322}
+  - {id: mentor_research, school: 3, level: 5, caster_access_value: 120, paths: {D: 2}, min_researchers: 4, item_id: 374}
+  - {id: magma_army_damage, school: 2, level: 6, caster_access_value: 120, paths: {F: 2, E: 2}, min_soldiers: 40, spell_id: 710}
+  - {id: lantern_research, school: 3, level: 7, caster_access_value: 120, paths: {F: 1}, min_researchers: 8, gem: fire, stock: 3, item_id: 399}
+  - {id: steel_infantry, school: 3, level: 4, caster_access_value: 120, paths: {E: 3}, min_soldiers: 40, spell_id: 1090}
+  - {id: group_stoneskin_infantry, school: 1, level: 5, caster_access_value: 120, paths: {E: 3}, min_soldiers: 20, min_armored_soldiers: 20, spell_id: 835, skin_family: earth_skin}
+  - {id: group_ironskin_infantry, school: 1, level: 6, caster_access_value: 120, paths: {E: 3}, min_soldiers: 20, min_armored_soldiers: 20, spell_id: 855, skin_family: earth_skin}
+  - {id: legions_infantry, school: 3, level: 6, caster_access_value: 160, paths: {E: 4}, min_soldiers: 1, min_armored_soldiers: 1, spell_id: 1094, exclusive_family: steel_armor_enchantment, caster_scope: single_battlefield_effect}
+  # DEATH-STACK COUNTER.  `min_enemy_force` is the only precondition here that is
+  # not about us: it needs a battle-revealed `belief_national_garrison` count on
+  # the target province, so these two stand down (never guess) when we are blind.
+  # 222 is the 95th percentile of 868 real enemy-garrison sightings across the
+  # finished V12 round 6-9 games (median 39, p90 156, p99 445, max 1,365 at
+  # v12-round8/g002 t113 p14; the stack that finished v12-round9/g000 was 581 at
+  # t109 p5).  Above it an enemy force is in the top 5% of everything we ever saw,
+  # and per-target scripts stop paying: both spells are `single_battlefield_effect`.
+  #
+  # These are the ONLY two battlefield-wide answers MA Ulm can actually reach.
+  # Verified against gamedata.sqlite3, not community advice:
+  #  - Curse of Stones (815) carries modifier bit 262144 "Affects Enemies Only" and
+  #    effects_spells.area_battlefield_pct = 100: enemy-wide encumbrance, the real
+  #    "fatigue their whole army out" tool.  E3 = a Master Smith (native E2) wearing
+  #    Earth Boots, so it does not depend on the pretender being present.
+  #  - Earthquake (696) is the only battlefield-wide DAMAGE spell in Ulm's reach
+  #    (area_battlefield_pct 100, fatiguecost 0, so it repeats all fight).  It has
+  #    NO enemies-only bit and IS armor-piercing: it hits our own line too.  E4 is
+  #    above any Master Smith, so in practice this is the pretender's spell.
+  # Iron Bane (857) was rejected on the same evidence: battlefield-wide armor
+  # destruction with no enemies-only bit is a self-inflicted wound for Ulm.
+  #
+  # THE FIGHT THAT DECIDES THE GAME IS NOT ONLY THE ONE WITH A BIG ENEMY IN IT
+  # (user ruling 2026-09-16).  `min_enemy_force` above asks about THEM.  Three
+  # more preconditions ask about THIS BATTLE, and an objective opts in to each:
+  #
+  #  `key_asset_trigger` -- an irreplaceable body of ours is in this force: a
+  #    high-value summoned combatant (Troll King 65 earth gems, Golem 35 astral,
+  #    Iron Angel 25 earth), the pretender, or a caster no recruitment replaces.
+  #    Measured across the finished V12 round 1-9 games (27 games): our marching
+  #    stacks carried one of those in 7,904 priced attack options over 2,219
+  #    distinct game-turns, in 27 of 27 games -- against 1,855 options / 703
+  #    game-turns for the enemy-stack gate alone.  Gem conservation is not what
+  #    those fights are for.
+  #
+  #  `min_severity` -- (our head-count in this battle / our WHOLE standing army)
+  #    x (1 - p_win).  A battle holding 80% of everything we own is existential
+  #    whatever its absolute size, and worse odds are a reason for MORE magic,
+  #    not less.  0.11 is the 90th percentile of that quantity over the 478 real
+  #    attack options in the finished round 8-9 games that clear the gates this
+  #    objective also clears (p_win >= 0.80, >= 20 soldiers): p50 0.004, p75
+  #    0.031, p90 0.114, p95 0.148, max 0.199.  The ceiling is 0.2 because the
+  #    lane never marches below p_win 0.80 (CONQUEST_PRIORITY_PWIN).
+  #
+  #  `collision_own_force` -- TWO LARGE STACKS MEETING.  224 is the 95th
+  #    percentile of our own priced stack_n across all 27 games (n = 68,569;
+  #    median 43, p90 172, p99 417, max 839) -- the same 95th-percentile
+  #    standard as the 222 above, applied to our side.  Both at once happened in
+  #    95 priced options over 81 game-turns (e.g. v12-round2/g000 turn 123,
+  #    province 4: our 443 against 564).  It opens no objective on its own; it
+  #    sorts the counter to the front of a truncated offer list.
+  #
+  # ONLY CURSE OF STONES TAKES THE THREE NEW TRIGGERS.  Earthquake carries no
+  # "Affects Enemies Only" bit and is armor-piercing: it hits our own line.  Our
+  # god and our Troll King standing in the battle is a reason NOT to drop it on
+  # them, so it keeps the one gate that pays for the self-harm -- an enemy in the
+  # top 5% of everything we have ever seen.
+  - {id: curse_of_stones_mass_fatigue, school: 1, level: 4, caster_access_value: 200, paths: {E: 3}, min_soldiers: 20, min_enemy_force: 222, key_asset_trigger: true, min_severity: 0.11, collision_own_force: 224, spell_id: 815, exclusive_family: death_stack_counter, caster_scope: single_battlefield_effect}
+  - {id: earthquake_mass_damage, school: 2, level: 5, caster_access_value: 190, paths: {E: 4}, min_soldiers: 20, min_enemy_force: 222, collision_own_force: 224, spell_id: 696, exclusive_family: death_stack_counter, caster_scope: single_battlefield_effect}
+
+# Branch order is a research hypothesis, not mandatory spending or calibrated ROI.
+# Ritual links share current-turn access/resource/leadership/deployment gates with
+# magic_strategy_graphs.yaml. A linked profile alone never authorizes a cast.
+nation_plans:
+  - id: ma_ulm
+    nation_ids: [60]
+    branches:
+      - {id: earth_strength, kind: combat, objective: strengthen_infantry}
+      - {id: earth_protection, kind: combat, objective: temper_infantry}
+      - {id: earth_sustain, kind: combat, objective: sustain_earth_casters}
+      - {id: earth_elemental_support, kind: combat, objective: summon_earth_elemental}
+      - {id: iron_darts, kind: combat, objective: iron_darts}
+      - {id: iron_blizzard, kind: combat, objective: iron_blizzard}
+      - {id: air_research_tools, kind: forge, objective: quill_research}
+      - {id: death_research_tools, kind: forge, objective: mentor_research}
+      - {id: fire_earth_damage, kind: combat, objective: magma_army_damage}
+      - {id: fire_research_tools, kind: forge, objective: lantern_research}
+      - {id: deeper_earth_protection, kind: combat, objective: steel_infantry}
+      - {id: earth_skin, kind: combat, objective: group_stoneskin_infantry}
+      - {id: deeper_earth_skin, kind: combat, objective: group_ironskin_infantry}
+      - {id: legions_steel, kind: combat, objective: legions_infantry}
+      - {id: death_stack_fatigue, kind: combat, objective: curse_of_stones_mass_fatigue}
+      - {id: death_stack_damage, kind: combat, objective: earthquake_mass_damage}
+      - {id: earth_clockwork_army, kind: ritual, profile: earth_clockwork_reinforcement, caster_access_value: 120, min_soldiers: 20}
+      - {id: earth_mechanical_army, kind: ritual, profile: earth_mechanical_reinforcement, caster_access_value: 120, min_soldiers: 20}
+      - {id: fire_summoned_support, kind: ritual, profile: fire_drake_army_support, caster_access_value: 120, min_soldiers: 20}
+      - {id: earth_troll_combatant, kind: ritual, profile: earth_troll_king_combatant, caster_access_value: 120, min_soldiers: 20}
+      - {id: astral_earth_combatant, kind: ritual, profile: astral_earth_golem_combatant, caster_access_value: 120, min_soldiers: 20}
+      # Same Golem Construction acquisition, plus an Alteration 7 / Fire 2 self-cast
+      # combat buff and two Construction 7 items. It sits AFTER the plain Golem
+      # branch because it costs strictly more research and forging for the same
+      # 35-pearl summon, so the plain branch must stay the cheaper first answer.
+      - {id: astral_earth_combatant_phoenix_pyre, kind: ritual, profile: astral_earth_golem_phoenix_pyre_combatant, caster_access_value: 120, min_soldiers: 20}
+      - {id: national_iron_angel, kind: ritual, profile: ma_ulm_iron_angel_army_support, caster_access_value: 120, min_soldiers: 20}

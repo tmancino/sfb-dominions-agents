@@ -1,0 +1,84 @@
+schema: 1
+status: research_candidates
+engine_target: Dominions 6.36
+promotion: none
+scope: >-
+  Candidate recipes, not demonstrated campaign strategies. Native map equipment
+  creation is distinct from paid forging. Explicit spell sequences and gem
+  consumption must be verified before a source build is called reproduced.
+references:
+  dom6_examples: https://illwiki.com/dom5/dom6/guides_and_player_improvement/strategy_articles/thugs/part2_examples
+  dom6_deep_dive: https://www.youtube.com/watch?v=6sQuvHTPbgM
+candidates:
+  - id: ulm_black_lord_army_thug
+    leader_type: 70
+    items: [Greatsword of Sharpness]
+    role: army_support_or_counter_thug
+    reference: dom6_examples
+    proposed_comparisons: [bare, weapon_only, supported_by_earth_mage]
+    spell_support_candidates: [Temper Armors, Strength of Giants, Body Ethereal]
+    status: equipment_only_smoke_test
+  - id: bane_lord_brand_shield
+    leader_type: 998
+    items: [Frost Brand, Vine Shield]
+    role: solo_raider
+    reference: dom6_deep_dive
+    provenance: experimental_cross_chassis_variant_of_brand_shield_recipe
+    status: equipment_only_smoke_test
+  - id: golem_brand_shield
+    leader_type: 471
+    items: [Frost Brand, Vine Shield]
+    role: solo_raider
+    reference: dom6_deep_dive
+    proposed_comparisons: [minimal_gear, add_magic_resistance, add_reinvigoration]
+    status: queued_requires_buff_and_gem_verification
+  - id: iron_angel_brand_shield
+    leader_type: 1975
+    items: [Frost Brand, Vine Shield, Horror Helmet, Girdle of Might]
+    role: flying_raider
+    reference: dom6_deep_dive
+    proposed_comparisons: [remove_helmet, remove_girdle, second_brand_instead_of_shield]
+    status: queued
+  - id: paired_vanjarl
+    leader_type_candidates: [264, 1506]
+    leader_count: 2
+    items_per_leader: [Frost Brand, Girdle of Might]
+    role: paired_raiders
+    reference: dom6_examples
+    spell_support_candidates: [Mistform, Air Shield, Blur, Blessing]
+    status: queued_requires_nation_variant_and_script_verification
+  - id: demilich_battlefield_caster
+    leader_type: 180
+    items: [Eye of the Void, Spell Focus]
+    role: pretender_supercombatant
+    reference: dom6_examples
+    spell_support_candidates: [Bone Grinding, Wind of Death]
+    status: queued_requires_pretender_paths_research_and_gem_verification
+  - id: heavy_national_chassis_screen
+    leader_type_candidates: [844, 1316, 1802, 1702]
+    names: [Niefel Jarl, Dai Oni, Fomorian King, Basalt King]
+    role: heavy_thug_or_supercombatant
+    provenance: chassis_screen_not_a_completed_build
+    status: queued_requires_individual_nation_builds
+  - id: ai_observed_bane_lord
+    leader_type: 998
+    items: [Holy Scourge, Trueshot Longbow, Dragon Helmet, Enchanted Ring Mail Armor, Golden Sandals, Ring of Fire, Burning Pearl]
+    role: observed_ai_equipment_candidate
+    source_master_sha256: 7e4f867e6cca6e955ae8b429a311c47b9facc273489cab9cddf721ce16181507
+    source_game_id: 10460
+    source_turn: 125
+    source_commander_id: 2867
+    status: equipment_only_smoke_test
+    provenance: >-
+      Native Easy AI snapshot. Other standing units were present in the province;
+      this does not establish a solo mission or reproduce its original army.
+metrics:
+  - province_taken
+  - commander_survives
+  - soldier_and_commander_losses_both_sides
+  - equipment_lost_or_recovered
+  - gems_consumed_by_path
+  - construction_research_and_forging_paths
+  - recruitment_summoning_and_forging_turns
+  - provinces_captured_before_replacement_or_resupply
+  - opponent_counter_and_terrain_stratum

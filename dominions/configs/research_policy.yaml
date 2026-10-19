@@ -1,0 +1,15 @@
+# Hydra-compatible policy configuration. No network calls in graph_selector mode.
+# Alternatives: llm_strategist, graph_composer, direct_orders.
+mode: graph_selector
+max_queries: 4
+# Initial baseline coefficients, not trained weights. Replace with trained exports.
+weights:
+  score: 1.0
+model:
+  endpoint: null  # Required for LLM modes, e.g. local /v1/chat/completions URL.
+  model: null
+  api_key_env: null
+  timeout: 60
+  max_tokens: 4096
+  assistant_prefill: null  # Local Qwen example: "<think></think>\n"
+  disable_thinking: false

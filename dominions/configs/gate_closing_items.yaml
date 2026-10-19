@@ -1,0 +1,57 @@
+# Standing strategy-graph entry: the ONE item that closes a known path gate.
+#
+# Plain English.  Our pretender stands at Earth 4.  Every catalogued global in
+# configs/global_rituals.yaml needs Earth 5 or 6.  A pair of Earth Boots (BaseI
+# 295, +1 Earth, Construction 5, forgeable by any Earth-2 Master Smith) is the
+# single cheap object between "we can cast none of them" and "we can cast three
+# of them".  In a finished 125-turn game (v12-round8/g003) those boots were
+# never forged once, while the forge queue spent nine turns on research
+# trinkets and combat gear, and the nation's effective Earth for ritual casting
+# never left 4.  In the sister game (g002) they WERE forged -- but only because
+# a different, spell-specific trigger (booster_pipeline.bootstrap_target_spell)
+# happened to arm once Conjuration finally reached 8.  A capability gate must
+# not depend on that.
+#
+# So this is a DECLARED standing priority, not a value that has to win a
+# comparison against an Owl Quill every turn.  The pricing underneath it is
+# still real: the unlocked objective's own priced benefit (global_rituals
+# .derive_demand), less the real forge quote at the current marginal gem price,
+# less the forger's foregone research turn.  A closure that does not clear that
+# price is still refused.
+enabled: true
+
+# The declared standing preference.  When true the magic lane offers gate
+# closure a mage and gems BEFORE research equipment and ordinary boosters bid
+# for them, so a positively priced closure cannot lose its forger to a trinket.
+# It never bypasses the price: a closure whose net gain is not positive is
+# refused exactly as before.
+standing_priority: true
+
+# Candidate booster items.  Path bonuses, gem costs, construction level and
+# slot compatibility are ALWAYS reread from BaseI and the native slot adapter;
+# this list only bounds the search.
+booster_items: [295, 207, 372, 409]
+
+# An objective whose school level is at most this far above our CURRENT level
+# still counts as reachable, so the prerequisite is acquired while the research
+# is still arriving rather than several turns after it lands.
+#
+# SIX is measured, not guessed.  In both finished v12-round8 games the turn
+# Earth Boots first become forgeable (Construction 5) is turn 50 (g002) and
+# turn 46 (g003), and at that turn the nation stands at Enchantment 1 -- five
+# levels short of Riches from Beneath, the one Earth-5 global with a decoded
+# price for most of a game.  A near-sighted window never sees it while the
+# prerequisite is first affordable.  Research never falls, so a level still
+# ahead of us is a level we will reach; how much that is worth TODAY is priced
+# by the research-distance discount below, not by this window.
+research_lookahead_levels: 6
+
+# The item is a prerequisite, not the cast.  Credit it with this share of the
+# objectives it unlocks -- each of which is itself divided by 1 + its remaining
+# research levels, because an objective still N levels away only starts paying
+# when that research lands.  Declared policy, not a measured conversion rate.
+unlock_credit_fraction: 0.5
+
+# Opportunity-cost inputs, matching configs/booster_pipeline.yaml.
+research_gold: 8.0
+gem_gold: 20.0

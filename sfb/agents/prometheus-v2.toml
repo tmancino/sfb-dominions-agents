@@ -1,0 +1,147 @@
+# Prometheus v2 — Federation CA composable agent with named stances + LLM router
+# Curriculum: 5 phases from outcome-only -> full reward signal (same as v1)
+# Rubric: win_rate(+0.5) loss_rate(-0.3) draw_rate(-0.1) truncation_rate(-0.1)
+# Router: claude-haiku-4-5, default_stance=balanced, hot-swaps among 4 stances
+#
+# Train:  python -m sfb.agents.prometheus.train --spec agents/prometheus-v2.toml
+# Eval:   python -m sfb.agents.prometheus.eval --spec agents/prometheus-v2.toml
+# Arena:  select "prometheus-v2" in the lobby
+
+[agent]
+id = "prometheus-v2"
+
+# ---------------------------------------------------------------------------
+# Stances — named sets of ONNX heads, hot-swapped by the LLM router
+# ---------------------------------------------------------------------------
+
+[[agent.stances]]
+name = "balanced"
+
+[[agent.stances.components]]
+role = "energy_allocation"
+type = "rl_head"
+model = "te-kirk-prometheus-eaf-v1"
+
+[[agent.stances.components]]
+role = "movement"
+type = "rl_head"
+model = "te-kirk-prometheus-movement-v1"
+
+[[agent.stances.components]]
+role = "firing"
+type = "rl_head"
+model = "te-kirk-prometheus-fire-v1"
+
+[[agent.stances.components]]
+role = "aux"
+type = "rl_head"
+model = "te-kirk-prometheus-aux-v1"
+
+[[agent.stances]]
+name = "aggressive"
+
+[[agent.stances.components]]
+role = "energy_allocation"
+type = "rl_head"
+model = "te-kirk-prometheus-eaf-aggressive-v1"
+
+[[agent.stances.components]]
+role = "movement"
+type = "rl_head"
+model = "te-kirk-prometheus-movement-aggressive-v1"
+
+[[agent.stances.components]]
+role = "firing"
+type = "rl_head"
+model = "te-kirk-prometheus-fire-aggressive-v1"
+
+[[agent.stances]]
+name = "defensive"
+
+[[agent.stances.components]]
+role = "energy_allocation"
+type = "rl_head"
+model = "te-kirk-prometheus-eaf-defensive-v1"
+
+[[agent.stances.components]]
+role = "movement"
+type = "rl_head"
+model = "te-kirk-prometheus-movement-defensive-v1"
+
+[[agent.stances]]
+name = "evasive"
+
+[[agent.stances.components]]
+role = "energy_allocation"
+type = "rl_head"
+model = "te-kirk-prometheus-eaf-evasive-v1"
+
+[[agent.stances.components]]
+role = "movement"
+type = "rl_head"
+model = "te-kirk-prometheus-movement-evasive-v1"
+
+# ---------------------------------------------------------------------------
+# LLM Router
+# ---------------------------------------------------------------------------
+
+[agent.llm_router]
+model = "anthropic/claude-haiku-4-5"
+default_stance = "balanced"
+history_depth = 5
+timeout = 5.0
+
+# ---------------------------------------------------------------------------
+# Curriculum — 5-phase schedule (identical to v1)
+# ---------------------------------------------------------------------------
+
+[curriculum]
+[[curriculum.phases]]
+name = "outcome_only"
+step_start = 0
+step_end = 15000
+active_rewards = ["outcome"]
+
+[[curriculum.phases]]
+name = "positioning"
+step_start = 15000
+step_end = 40000
+active_rewards = ["outcome", "position"]
+
+[[curriculum.phases]]
+name = "energy_management"
+step_start = 40000
+step_end = 75000
+active_rewards = ["outcome", "position", "eaf"]
+
+[[curriculum.phases]]
+name = "combat"
+step_start = 75000
+step_end = 120000
+active_rewards = ["outcome", "position", "eaf", "combat"]
+
+[[curriculum.phases]]
+name = "full"
+step_start = 120000
+active_rewards = ["all"]
+
+# ---------------------------------------------------------------------------
+# Rubric
+# ---------------------------------------------------------------------------
+
+[rubric]
+[[rubric.dimensions]]
+metric = "win_rate"
+weight = 0.50
+
+[[rubric.dimensions]]
+metric = "loss_rate"
+weight = -0.30
+
+[[rubric.dimensions]]
+metric = "draw_rate"
+weight = -0.10
+
+[[rubric.dimensions]]
+metric = "truncation_rate"
+weight = -0.10

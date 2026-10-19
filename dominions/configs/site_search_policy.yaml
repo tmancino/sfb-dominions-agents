@@ -1,0 +1,10 @@
+# Initial economic hypotheses, to optimize on held-out native campaigns.
+gem_gold: 20.0
+discount: 0.98
+retention: 0.99
+reference_end_turn: 160
+minimum_remaining_turns: 12
+maximum_remaining_turns: 80
+max_stops: 3
+beam_width: 16
+max_travel: 4

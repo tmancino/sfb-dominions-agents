@@ -1,0 +1,11 @@
+# Phrases verified against installed dom6_mac strings. Numeric boundaries are
+# provisional reference values, pending paired Dom6 client/engine validation.
+source: https://illwiki.com/dom5/game-mechanics/province-defence
+bounds_verified_dom6: false
+maximum: 100
+bands:
+  - {phrase: 'not organized any local defence', lower: 0, upper: 0}
+  - {phrase: 'one officer and a few loyal henchmen', lower: 1, upper: 5}
+  - {phrase: 'quite well organized', lower: 6, upper: 19}
+  - {phrase: 'very strong and well organized', lower: 20, upper: 34}
+  - {phrase: 'exceptionally powerful and very well organized', lower: 35, upper: 100}

@@ -1,0 +1,46 @@
+enabled: true
+# Explicit experimental opportunity prices, not calibrated strategic utility.
+earth_gem_gold: 20
+turn_discount: 0.9
+max_march_turns: 4
+
+# Candidate combat rituals ritual_investment.py may evaluate and cast, each gated
+# on its OWN current research/path/gem requirements (cross-checked against real
+# game data by magic_strategy.validate_ritual_rules, which carries the same
+# spell_id/research/paths/gem_cost numbers for its own, separate planning graph).
+# Only Earth-gem rituals are supported today: current_earth_price only prices
+# Earth; a non-Earth profile here would be silently mispriced, so choice() skips
+# any profile whose gem_path is not "E" rather than guess a conversion.
+profiles:
+  - id: earth_clockwork_reinforcement
+    spell_id: 1088
+    research: {school: 3, level: 4}
+    paths: {E: 2}
+    gem_path: E
+    gem_cost: 9
+    unit_type: 982
+    quantity: 15
+    is_commander: false
+  - id: earth_troll_king_combatant
+    spell_id: 1033
+    research: {school: 0, level: 6}
+    paths: {E: 4}
+    gem_path: E
+    gem_cost: 65
+    unit_type: 519
+    quantity: 1
+    is_commander: true
+
+# Rolling reserve proxy; does not end a strategic phase or mandate spending.
+funding_window_turns: 6
+# Higher exponent discounts surplus more strongly; zero disables the discount.
+surplus_exponent: 1.0
+# Optional floor as a fraction of earth_gem_gold; [0, 1].
+minimum_price_fraction: 0.0
+# How many research levels short a ritual may be and still have its gems held
+# back as near-term demand instead of released as surplus.  MEASURED over the
+# four finished v12-round8 games' belief_research: one level took a median 4
+# turns to climb (n=156), two levels a median 9.5 (n=130).  Only the one-level
+# case fits inside the 6-turn funding window above, so only the one-level case
+# is reserved for.  Zero disables the reservation entirely.
+unlock_reservation_levels: 1

@@ -1,0 +1,36 @@
+id: ma-land-opponents-v1
+seat: mid_ulm
+opponents_per_game: 3
+# Land-start pool; aquatic starts need a separately validated map/seat slate.
+nations:
+  - mid_arcoscephale
+  - mid_phlegra
+  - mid_pangaea
+  - mid_asphodel
+  - mid_ermor
+  - mid_sceleria
+  - mid_pythium
+  - mid_man
+  - mid_eriu
+  - mid_agartha
+  - mid_marignon
+  - mid_pyrene
+  - mid_abysia
+  - mid_gath
+  - mid_naba
+  - mid_ur
+  - mid_ind
+  - mid_bandarlog
+  - mid_tienchi
+  - mid_bakemono
+  - mid_caelum
+  - mid_nazca
+  - mid_mictlan
+  - mid_xibalba
+  - mid_ctis
+  - mid_machaka
+  - mid_phaeacia
+  - mid_vanheim
+  - mid_rus
+  - mid_jotunheim
+  - mid_nid

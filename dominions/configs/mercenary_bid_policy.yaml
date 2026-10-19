@@ -1,0 +1,4 @@
+# Tunable policy hypothesis, not a calibrated auction probability model.
+max_bid_multiplier: 3.0
+funds_scale_gold: 500.0
+early_expansion_weight: 1.15

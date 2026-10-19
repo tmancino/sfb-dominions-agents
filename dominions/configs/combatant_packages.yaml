@@ -1,0 +1,118 @@
+schema: 1
+status: live_staged_candidates
+engine_target: Dominions 6.37
+packages:
+  black_lord_bracers_mace:
+    chassis:
+      type_id: 70
+      acquisition: recruit
+      role: army_raider
+    items:
+    - 330
+    - 12
+    scripts: []
+  golem_sharpness_charcoal:
+    chassis:
+      type_id: 471
+      spell_id: 1097
+      acquisition: summon
+      role: army_raider
+      summon_kind: commander
+    items:
+    - 20
+    - 173
+    scripts: []
+  iron_angel_brand_shield:
+    chassis:
+      type_id: 1975
+      spell_id: 455
+      acquisition: summon
+      role: flying_raider
+      summon_kind: commander
+    items:
+    - 54
+    - 176
+    - 199
+    - 366
+    scripts: []
+  troll_king_court:
+    chassis:
+      repeatable_reinforcement: true
+      type_id: 519
+      spell_id: 1033
+      acquisition: summon
+      role: army_raider
+      summon_kind: commander
+      deployment_policy: led_army_support
+    items: []
+    scripts: []
+  black_lord_sharpness:
+    chassis:
+      type_id: 70
+      acquisition: recruit
+      role: army_support
+    items:
+    - 330
+    - 22
+    scripts: []
+  golem_brand_shield:
+    chassis:
+      type_id: 471
+      spell_id: 1097
+      acquisition: summon
+      role: army_raider
+      summon_kind: commander
+    items:
+    - 54
+    - 176
+    - 369
+    scripts: []
+  iron_angel_earth_fire:
+    chassis:
+      type_id: 1975
+      spell_id: 455
+      acquisition: summon
+      role: flying_raider
+      summon_kind: commander
+    items:
+    - 12
+    - 173
+    - 330
+    - 366
+    scripts: []
+  golem_earth_fire:
+    chassis:
+      type_id: 471
+      spell_id: 1097
+      acquisition: summon
+      role: army_raider
+      summon_kind: commander
+    items:
+    - 12
+    - 173
+    - 369
+    scripts: []
+  mechanical_men_reinforcement:
+    chassis:
+      type_id: 532
+      spell_id: 1096
+      acquisition: summon
+      role: army_reinforcement
+      summon_kind: troop
+    items: []
+    scripts: []
+    native_witness:
+      engine: Dominions 6.37
+      caster: Clovis
+      caster_type_id: 325
+      source_turn: 80
+      order_paid: true
+      gem_path: earth
+      gem_cost: 15
+      spawned_type_id: 532
+      spawned_count: 15
+      evidence: /tmp/astra-summon-native-probes-20260913/native-witness-report.json
+references:
+  loadouts: documents/strategy-claim-inventory.json military/thugs.md:31-33; configs/thug_candidates.yaml
+  scope: Corpus recipes are hypotheses; installed BaseI and BaseU govern legality.
+    Battle odds govern deployment.

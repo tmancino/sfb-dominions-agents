@@ -1,0 +1,9 @@
+# Gold-equivalent value of taking an observed enemy fort.  These are explicit
+# planning priors, not decoded enemy income or a claim about national upkeep.
+base_fort_gold: 1000.0
+own_production_gold_per_turn: 25.0
+enemy_denial_gold_per_turn: 20.0
+productive_horizon_turns: 10
+capital_premium_fraction: 0.75
+planning_fraction: 0.25
+discount: 0.9

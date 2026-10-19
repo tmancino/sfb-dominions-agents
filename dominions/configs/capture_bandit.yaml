@@ -1,0 +1,8 @@
+# Fixed-arena capture learning; not full-game self-play.
+episodes: 40
+eval_episodes: 10
+seed: 0
+epsilon: 0.2
+troop_type: 67
+sizes: [10, 20]
+formations: [line, box]

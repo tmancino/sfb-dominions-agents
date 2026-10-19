@@ -1,0 +1,216 @@
+schema: 1
+pool_review_threshold: 50
+spells:
+  1033:
+    stock_threshold: 50
+    reserve: 0
+    priority_bonus: 1600
+    decisive_multiplier: 2
+    actions:
+    - capture
+    - capture_and_deny
+    - defend
+    - encircle
+    - siege
+    - open_corridor
+    sources:
+    - documents/magic-strategy-graph-audit-2026-09-10.md:105
+    graph:
+      nodes:
+      - mission
+      - research
+      - caster_access
+      - funding
+      - summon
+      - observe_arrival
+      - equip
+      - assemble
+      - deploy
+      - evaluate_outcome
+      edges:
+      - - mission
+        - research
+      - - research
+        - caster_access
+      - - caster_access
+        - funding
+      - - funding
+        - summon
+      - - summon
+        - observe_arrival
+      - - observe_arrival
+        - equip
+      - - equip
+        - assemble
+      - - assemble
+        - deploy
+      - - deploy
+        - evaluate_outcome
+      - - evaluate_outcome
+        - mission
+    trigger_stage: funding
+    stop_conditions:
+    - mission no longer exists
+    - required caster unavailable
+    - reserve would be violated
+    - existing package covers mission
+  1097:
+    stock_threshold: 50
+    reserve: 0
+    priority_bonus: 1000
+    decisive_multiplier: 2
+    actions:
+    - capture
+    - capture_and_deny
+    - defend
+    - encircle
+    - siege
+    - open_corridor
+    sources:
+    - documents/strategy-claim-inventory.json#military/thugs.md:33
+    - documents/strategy-claim-inventory.json#strategy/late_game.md:10
+    graph:
+      nodes:
+      - mission
+      - research
+      - caster_access
+      - funding
+      - summon
+      - observe_arrival
+      - equip
+      - assemble
+      - deploy
+      - evaluate_outcome
+      edges:
+      - - mission
+        - research
+      - - research
+        - caster_access
+      - - caster_access
+        - funding
+      - - funding
+        - summon
+      - - summon
+        - observe_arrival
+      - - observe_arrival
+        - equip
+      - - equip
+        - assemble
+      - - assemble
+        - deploy
+      - - deploy
+        - evaluate_outcome
+      - - evaluate_outcome
+        - mission
+    trigger_stage: funding
+    stop_conditions:
+    - mission no longer exists
+    - required caster unavailable
+    - reserve would be violated
+    - existing package covers mission
+  455:
+    stock_threshold: 50
+    reserve: 0
+    priority_bonus: 1400
+    decisive_multiplier: 2
+    actions:
+    - capture
+    - capture_and_deny
+    - defend
+    - encircle
+    - siege
+    - open_corridor
+    sources:
+    - documents/summoned-army-plans-2026-09-10.md:42
+    graph:
+      nodes:
+      - mission
+      - research
+      - caster_access
+      - funding
+      - summon
+      - observe_arrival
+      - equip
+      - assemble
+      - deploy
+      - evaluate_outcome
+      edges:
+      - - mission
+        - research
+      - - research
+        - caster_access
+      - - caster_access
+        - funding
+      - - funding
+        - summon
+      - - summon
+        - observe_arrival
+      - - observe_arrival
+        - equip
+      - - equip
+        - assemble
+      - - assemble
+        - deploy
+      - - deploy
+        - evaluate_outcome
+      - - evaluate_outcome
+        - mission
+    trigger_stage: funding
+    stop_conditions:
+    - mission no longer exists
+    - required caster unavailable
+    - reserve would be violated
+    - existing package covers mission
+  1096:
+    stock_threshold: 50
+    reserve: 0
+    priority_bonus: 500
+    decisive_multiplier: 2
+    actions:
+    - capture
+    - capture_and_deny
+    - defend
+    - encircle
+    - siege
+    - open_corridor
+    sources:
+    - documents/magic-strategy-graph-audit-2026-09-10.md:50
+    graph:
+      nodes:
+      - mission
+      - research
+      - caster_access
+      - funding
+      - summon
+      - observe_arrival
+      - equip
+      - assemble
+      - deploy
+      - evaluate_outcome
+      edges:
+      - - mission
+        - research
+      - - research
+        - caster_access
+      - - caster_access
+        - funding
+      - - funding
+        - summon
+      - - summon
+        - observe_arrival
+      - - observe_arrival
+        - equip
+      - - equip
+        - assemble
+      - - assemble
+        - deploy
+      - - deploy
+        - evaluate_outcome
+      - - evaluate_outcome
+        - mission
+    trigger_stage: funding
+    stop_conditions:
+    - mission no longer exists
+    - required caster unavailable
+    - reserve would be violated
+    - existing package covers mission

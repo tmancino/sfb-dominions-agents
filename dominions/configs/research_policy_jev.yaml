@@ -1,0 +1,25 @@
+# Opt-in experiment: Jev composes compact semantic evidence; the local LLM
+# remains the sole model whose response reaches ResearchPolicy and synthesis.
+mode: graph_selector
+provider: jev_enriched_local
+max_queries: 4
+
+local_model:
+  endpoint: ${LM_STUDIO_URL:-http://localhost:1234/v1}/chat/completions
+  model: qwen3.6-27b-mtp
+  timeout: 120
+  max_tokens: 4096
+  assistant_prefill: "<think></think>\n"
+  disable_thinking: true
+
+jev:
+  endpoint: https://openrouter.ai/api/alpha/decisions
+  model: typesafe/jev-1.13
+  api_key_env: OPENROUTER_API_KEY
+  timeout: 30
+  retries: 2
+  confidence_threshold: 0.80
+  workers: 8
+  context_selection: true
+  batch_size: 8
+  batch_bytes: 28672

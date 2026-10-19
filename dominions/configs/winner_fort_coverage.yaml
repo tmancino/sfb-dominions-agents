@@ -1,0 +1,16 @@
+# Frozen historical training prior, not access to opponents in the active game.
+# One verified winner; provisional, not an optimal or calibrated target.
+schema: winner_fort_coverage_v1
+source_game_ids: [10460]
+source_results_sha256: 0582cb09b953f1601dbd823e9acc8bd5204e2d4699e44107e33f253f1af2d7c0
+winner_verification_sha256: ffd546b489de807a8c565652d3796b2a7117b3ae4c0b9582db1f3a360d4a17d7
+# At each checkpoint, average each game's winner ratio equally; do not pool
+# province counts or count repeated turns as independent winning games.
+checkpoints:
+  - {turn: 20, games: 1, forts_per_province: 0.2727272727272727}
+  - {turn: 40, games: 1, forts_per_province: 0.2608695652173913}
+  - {turn: 60, games: 1, forts_per_province: 0.47058823529411764}
+  - {turn: 80, games: 1, forts_per_province: 0.4117647058823529}
+  - {turn: 100, games: 1, forts_per_province: 0.5}
+  - {turn: 120, games: 1, forts_per_province: 0.2631578947368421}
+  - {turn: 140, games: 1, forts_per_province: 0.25}

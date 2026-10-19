@@ -1,0 +1,9 @@
+# National defender trial: include sufficient force, with no LLM calls.
+# Capture-only objective; does not establish acceptable casualty risk.
+episodes: 60
+eval_episodes: 20
+seed: 44
+epsilon: 0.2
+troop_type: 67
+sizes: [10, 20, 40]
+formations: [line, box]

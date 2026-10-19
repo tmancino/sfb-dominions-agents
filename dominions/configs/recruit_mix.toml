@@ -1,0 +1,5 @@
+# Native roster preference.  This is scoped to Mid-Ulm (nation 60); nations without a
+# section retain the general threat-share allocator.  IDs and weapon identity are from the
+# checked-in Dom6 gamedata.sqlite3: 18 Battleaxe, 16 Flail, 2 Pike.
+[nations."60".roles.heavy_infantry]
+units = [67, 68, 71, 72, 79, 80]

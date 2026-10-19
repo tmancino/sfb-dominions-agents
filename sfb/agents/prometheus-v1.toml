@@ -1,0 +1,77 @@
+# Prometheus v1 — Federation CA composable agent
+# Curriculum: 5 phases from outcome-only -> full reward signal
+# Rubric: win_rate(+0.5) loss_rate(-0.3) draw_rate(-0.1) truncation_rate(-0.1)
+#
+# Train:  python -m sfb.agents.prometheus.train --spec agents/prometheus-v1.toml
+# Eval:   python -m sfb.agents.prometheus.eval --spec agents/prometheus-v1.toml
+# Arena:  select "prometheus" in the lobby
+
+[agent]
+id = "prometheus-v1"
+
+[[agent.components]]
+role = "energy_allocation"
+type = "rl_head"
+model = "te-kirk-prometheus-eaf-v1"
+
+[[agent.components]]
+role = "movement"
+type = "rl_head"
+model = "te-kirk-prometheus-movement-v1"
+
+[[agent.components]]
+role = "firing"
+type = "rl_head"
+model = "te-kirk-prometheus-fire-v1"
+
+[[agent.components]]
+role = "aux"
+type = "rl_head"
+model = "te-kirk-prometheus-aux-v1"
+
+[curriculum]
+[[curriculum.phases]]
+name = "outcome_only"
+step_start = 0
+step_end = 15000
+active_rewards = ["outcome"]
+
+[[curriculum.phases]]
+name = "positioning"
+step_start = 15000
+step_end = 40000
+active_rewards = ["outcome", "position"]
+
+[[curriculum.phases]]
+name = "energy_management"
+step_start = 40000
+step_end = 75000
+active_rewards = ["outcome", "position", "eaf"]
+
+[[curriculum.phases]]
+name = "combat"
+step_start = 75000
+step_end = 120000
+active_rewards = ["outcome", "position", "eaf", "combat"]
+
+[[curriculum.phases]]
+name = "full"
+step_start = 120000
+active_rewards = ["all"]
+
+[rubric]
+[[rubric.dimensions]]
+metric = "win_rate"
+weight = 0.50
+
+[[rubric.dimensions]]
+metric = "loss_rate"
+weight = -0.30
+
+[[rubric.dimensions]]
+metric = "draw_rate"
+weight = -0.10
+
+[[rubric.dimensions]]
+metric = "truncation_rate"
+weight = -0.10

@@ -1,0 +1,45 @@
+{
+  "id": "biddyn-4p-v1",
+  "title": "Biddyn \u2014 four-player baseline",
+  "author": "Pymous",
+  "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=123456789",
+  "map_file": "Biddyn.map",
+  "install_directory": "te_biddyn_4p_v1",
+  "land_provinces": 81,
+  "sea_provinces": 9,
+  "players": 4,
+  "seat": "mid_ulm",
+  "opponents": [
+    [
+      "mid_marignon",
+      "normal"
+    ],
+    [
+      "mid_pythium",
+      "normal"
+    ],
+    [
+      "mid_arcoscephale",
+      "normal"
+    ]
+  ],
+  "era": 2,
+  "indepstr": 5,
+  "magicsites": 40,
+  "extra_args": [
+    "--thrones",
+    "4",
+    "0",
+    "0",
+    "--requiredap",
+    "3",
+    "--cataclysm",
+    "75"
+  ],
+  "notes": "Unmodified Biddyn Dom6 v1.2. Author suggests 6-10 players; four land nations intentionally get a spacious 20.25 land provinces each. Same map and rules across runs, fresh engine initial states grouped in cached board slates. Artwork remains external licensed Steam Workshop content.",
+  "sha256": {
+    "Biddyn.map": "fa076b4d385a8b52a510f9af573ed16e32a4970db4adc5f151a8a91b4628f10d",
+    "Biddyn.tga": "1777992e8c3212c47a318d3428277f5e419e7636bf82dd3e13532ab8b6598961",
+    "Biddyn_winter.tga": "3c9e544500e4a579a3de1cf852e39ee0a66b2eae0921326f53041f0a8caf4e7e"
+  }
+}

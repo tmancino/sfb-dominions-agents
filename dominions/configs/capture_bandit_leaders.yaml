@@ -1,0 +1,35 @@
+episodes: 120
+eval_episodes: 30
+seed: 48
+epsilon: 0.3
+arms:
+- mix:
+  - - 67
+    - 40
+  leader_order: stay behind troops
+  leader_y: 0
+- mix:
+  - - 67
+    - 40
+  leader_order: stay behind troops
+  leader_y: 3
+- mix:
+  - - 67
+    - 40
+  leader_order: stay behind troops
+  leader_y: 10
+- mix:
+  - - 67
+    - 40
+  leader_order: attack
+  leader_y: 0
+- mix:
+  - - 67
+    - 40
+  leader_order: attack
+  leader_y: 3
+- mix:
+  - - 67
+    - 40
+  leader_order: attack
+  leader_y: 10
